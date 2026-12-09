@@ -88,7 +88,7 @@ uint8_t PWM_Init(uint8_t Pin, uint32_t Resolution, uint32_t Frequency)
         return 0;
     }
 
-    if(Resolution == 0 || Frequency == 0 || (Resolution * Frequency) > F_CPU)
+    if(Resolution == 0 || Frequency == 0 || (Resolution * Frequency) > Timer_GetClockMax(PIN_MAP[Pin].TIMx))
     {
         return 0;
     }

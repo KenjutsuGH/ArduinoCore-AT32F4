@@ -22,9 +22,17 @@
  */
 #include "SPI.h"
 
-#define SPI1_CLOCK                     (F_CPU)
-#define SPI2_CLOCK                     (F_CPU)
-#define SPI3_CLOCK                     (F_CPU)
+/* SPI1 is on APB2, SPI2 and SPI3 on APB1: read the real bus clocks */
+static uint32_t SPI_GetBusClock(spi_type* spix)
+{
+    crm_clocks_freq_type clocks;
+    crm_clocks_freq_get(&clocks);
+    return (spix == SPI1) ? clocks.apb2_freq : clocks.apb1_freq;
+}
+
+#define SPI1_CLOCK                     SPI_GetBusClock(SPI1)
+#define SPI2_CLOCK                     SPI_GetBusClock(SPI2)
+#define SPI3_CLOCK                     SPI_GetBusClock(SPI3)
 
 SPIClass::SPIClass(spi_type* spix)
     : SPIx(spix)

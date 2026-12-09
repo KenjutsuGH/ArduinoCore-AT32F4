@@ -29,19 +29,16 @@
 
 /**
   * @brief  system clock config program
-  * @note   the system clock is configured as follow:
-  *         - system clock        = hext / 2 * pll_mult
-  *         - system clock source = pll (hext)
+  * @note   the PLL settings come from the board's "CPU speed" menu (boards.txt),
+  *         passed in by platform.txt as F_PLL_CLOCK_SOURCE, F_PLL_MULT,
+  *         F_PLL_OUTPUT_RANGE, F_HEXT_DIV and F_HSI_DIV. The menu uses:
+  *         - system clock source = pll (hext, no pre-divider: F_PLL_CLOCK_SOURCE 1)
   *         - hext                = 8000000
-  *         - sclk                = 240000000
-  *         - ahbdiv              = 1
-  *         - ahbclk              = 240000000
-  *         - apb2div             = 2
-  *         - apb2clk             = 120000000
-  *         - apb1div             = 2
-  *         - apb1clk             = 120000000
-  *         - pll_mult            = 60
-  *         - pll_range           = GT72MHZ (greater than 72 mhz)
+  *         - sclk                = hext * pll_mult = 72 to 240 MHz
+  *         - ahbdiv              = 1   (ahbclk  = sclk)
+  *         - apb2div             = 2   (apb2clk = sclk / 2, at most 120 MHz)
+  *         - apb1div             = 2   (apb1clk = sclk / 2, at most 120 MHz)
+  *         - pll_range           = GT72MHZ above 72 MHz, LE72MHZ at 72 MHz
   * @param  none
   * @retval none
   */
@@ -65,7 +62,8 @@ void system_clock_config(void)
   #if F_PLL_CLOCK_SOURCE == 2
   /* config hext division */
   crm_hext_clock_div_set(F_HEXT_DIV);
-  #elif F_PLL_CLOCK_SOURCE == 1
+  #elif F_PLL_CLOCK_SOURCE == 0
+  /* config hick division (pll source hick) */
   crm_hick_divider_select(F_HSI_DIV);
   #endif
 
