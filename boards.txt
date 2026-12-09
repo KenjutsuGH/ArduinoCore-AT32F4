@@ -43,6 +43,17 @@ WeActStudioAT32F4.menu.cpu_speed.72mhz.build.f_cpu=72000000L
 WeActStudioAT32F4.menu.cpu_speed.72mhz.build.f_pll_mult=CRM_PLL_MULT_9
 WeActStudioAT32F4.menu.cpu_speed.72mhz.build.f_pll_output_range=CRM_PLL_OUTPUT_RANGE_LE72MHZ
 
+# The first entry is the default. No serial port is needed for the pyOCD method.
+WeActStudioAT32F4.menu.upload_method.AT32pyOCD=AT32 pyOCD (ST-Link/DAPLink)
+WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.protocol=pyocd
+WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.tool=AT32PyOCD
+WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.maximum_size=1048576
+
+WeActStudioAT32F4.menu.upload_method.AT32DFU=AT32 dfu-util (DFU bootloader)
+WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.protocol=dfu
+WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.tool=AT32DFU
+WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.maximum_size=1048576
+
 WeActStudioAT32F4.menu.upload_method.USBDFUMethod=Artery DFU ISP
 WeActStudioAT32F4.menu.upload_method.USBDFUMethod.upload.protocol=Artery_ISP
 WeActStudioAT32F4.menu.upload_method.USBDFUMethod.upload.tool=Artery_ISP_Console

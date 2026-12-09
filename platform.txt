@@ -52,6 +52,8 @@ recipe.objcopy.eep.pattern=
 
 recipe.objcopy.hex.pattern="{compiler.path}{compiler.hex.cmd}" {compiler.hex.flags} "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.hex"
 
+recipe.objcopy.bin.pattern="{compiler.path}{compiler.bin.cmd}" {compiler.bin.flags} "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.bin"
+
 ## Compute size
 recipe.size.pattern="{compiler.path}{compiler.size.cmd}" -A "{build.path}/{build.project_name}.elf"
 recipe.size.regex=^(?:\.text|\.data|\.rodata|\.text.align|\.ARM.exidx)\s+([0-9]+).*
@@ -60,6 +62,37 @@ recipe.size.regex.data=^(?:\.data|\.bss|\.noinit)\s+([0-9]+).*
 
 # Uploader tools
 # -------------------
+
+#
+# pyOCD over SWD (ST-Link or DAPLink), native on Apple silicon. No serial port needed.
+# tools/pyocd_upload.sh finds pyOCD and the patched Artery pack that AT32_STM32duino/install.sh
+# installs, and says so if either is missing. The "program" recipe is the same command:
+# arduino-cli asks for it when no serial port is selected.
+#
+tools.AT32PyOCD.path={runtime.platform.path}/tools
+tools.AT32PyOCD.cmd=pyocd_upload.sh
+
+tools.AT32PyOCD.upload.params.verbose=
+tools.AT32PyOCD.upload.params.quiet=
+tools.AT32PyOCD.upload.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.hex"
+tools.AT32PyOCD.program.params.verbose=
+tools.AT32PyOCD.program.params.quiet=
+tools.AT32PyOCD.program.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.hex"
+
+#
+# dfu-util through the USB DFU bootloader (2e3c:df11), flashes the .bin at 0x08000000.
+# tools/dfu_upload.sh finds dfu-util on PATH or in the STM32 boards package.
+#
+tools.AT32DFU.path={runtime.platform.path}/tools
+tools.AT32DFU.cmd=dfu_upload.sh
+
+tools.AT32DFU.upload.params.verbose=
+tools.AT32DFU.upload.params.quiet=
+tools.AT32DFU.upload.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.bin"
+tools.AT32DFU.program.params.verbose=
+tools.AT32DFU.program.params.quiet=
+tools.AT32DFU.program.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.bin"
+
 
 tools.Artery_ISP_Console.cmd=DFU_download.sh
 tools.Artery_ISP_Console.cmd.windows=WeAct Studio Download Tool.bat
