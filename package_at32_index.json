@@ -12,6 +12,41 @@
         {
           "name": "AT32F403ACGU7 Core Board",
           "architecture": "at32f403a",
+          "version": "0.1.0",
+          "category": "Contributed",
+          "url": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/releases/download/v0.1.0/ArduinoCore-AT32F4-0.1.0.zip",
+          "archiveFileName": "ArduinoCore-AT32F4-0.1.0.zip",
+          "checksum": "SHA-256:caa00f8634fd919b92b9362e7aa654aac4059a346675872970b4d1194a70e053",
+          "size": "568932",
+          "help": {
+            "online": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/"
+          },
+          "boards": [
+            {
+              "name": "AT32F403ACGU7 BlackPill Boards"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "WeActStudio",
+              "name": "xpack-arm-none-eabi-gcc",
+              "version": "13.2.1-1.1"
+            },
+            {
+              "packager": "WeActStudio",
+              "name": "Artery_ISP_Console",
+              "version": "0.0.1"
+            },
+            {
+              "packager": "WeActStudio",
+              "name": "ArteryOpenOCD",
+              "version": "0.1100.220911"
+            }
+          ]
+        },
+        {
+          "name": "AT32F403ACGU7 Core Board",
+          "architecture": "at32f403a",
           "version": "0.0.9",
           "category": "Contributed",
           "url": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/archive/refs/tags/v0.0.9.zip",
@@ -63,11 +98,52 @@
               "size": "235243515"
             },
             {
-              "host": "x86_64-apple-darwin",
+              "host": "arm64-apple-darwin",
               "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v11.2.1-1.2/xpack-arm-none-eabi-gcc-11.2.1-1.2-darwin-arm64.tar.gz",
               "archiveFileName": "xpack-arm-none-eabi-gcc-11.2.1-1.2-darwin-arm64.tar.gz",
               "checksum": "SHA-256:85afae936d84b5ed94ad15300d2333d4b0af34b53bbf92283e558a96209d0dd7",
               "size": "231851100"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v11.2.1-1.2/xpack-arm-none-eabi-gcc-11.2.1-1.2-darwin-x64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-11.2.1-1.2-darwin-x64.tar.gz",
+              "checksum": "SHA-256:f2910d5ec4971baee9cd9cd3efe13fc8573b2f1c8185a6f18a7bb7fb3787a60d",
+              "size": "232524897"
+            }
+          ]
+        },
+        {
+          "name": "xpack-arm-none-eabi-gcc",
+          "version": "13.2.1-1.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-win32-x64.zip",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-win32-x64.zip",
+              "checksum": "SHA-256:56b18ccb0a50f536332ec5de57799342ff0cd005ca2c54288c74759b51929e4f",
+              "size": "306340878"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-linux-x64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-linux-x64.tar.gz",
+              "checksum": "SHA-256:1252a8cafe9237de27a765376697230368eec21db44dc3f1edeb8d838dabd530",
+              "size": "268158135"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-arm64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-arm64.tar.gz",
+              "checksum": "SHA-256:d4ce0de062420daab140161086ba017642365977e148d20f55a8807b1eacd703",
+              "size": "258277148"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-x64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-x64.tar.gz",
+              "checksum": "SHA-256:1ecc0fd6c31020aff702204f51459b4b00ff0d12b9cd95e832399881d819aa57",
+              "size": "262217286"
             }
           ]
         },
