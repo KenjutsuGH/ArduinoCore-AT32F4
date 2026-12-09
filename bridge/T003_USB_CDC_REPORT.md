@@ -5,7 +5,7 @@
 | Result | DONE |
 | Branch | t003-usb-cdc |
 | Commits | see `git log --oneline --grep T003` |
-| Pushed / merged | committed on the task branch; push and merge: see the last line of this report |
+| Pushed / merged | pushed and merged to main (`T003: merge t003-usb-cdc`); header said ask, Pieter said yes to both |
 | Build | 24 of 24 clean compiles OK (Blink and ClockCheck, six speeds, USB CDC and None); 0 compiler warnings; same 2 linker warnings as before (newlib `_link`, RWX LOAD segment). Sizes: Blink 12136 / 2544 (CDC), 5364 / 580 (None, same as baseline); ClockCheck 14420 / 2580 (CDC), 9216 / 1864 (None) |
 | Tests | no test suite; hardware checks below (final code) |
 | Model used | opus (Opus 5.5), effort as launched |
