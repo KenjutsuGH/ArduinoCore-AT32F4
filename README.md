@@ -5,11 +5,42 @@ This repository is a fork of the original work by [WeActStudio](https://github.c
 
 The purpose of this fork is to extend support for compiling and uploading Arduino code to WeAct AT32F4-based boards. It's important to note that this fork does not aim to introduce improvements or fixes to the original work by WeActStudio.
 
+## What's new in 0.1.0
+
+- **CPU speed menu** (Tools > CPU speed): 240 MHz (default), 216, 192, 144, 120 or 72 MHz, all from the
+  8 MHz crystal. See "CPU speed menu".
+- **Timing fixes**: `F_CPU`, `micros()`, `delayMicroseconds()`, `pulseIn()` and the PWM limit follow the
+  chosen clock; `micros()` no longer jumps back by 1 ms.
+- **SPI rounding**: `SPIClass::setClock()` rounds the divider up, so the SPI clock never exceeds the
+  request, and SPI clocks come from the real bus clocks.
+- **Upload with pyOCD and dfu-util**: two new methods, **AT32 pyOCD (ST-Link/DAPLink)** (the default,
+  native on Apple silicon) and **AT32 dfu-util (DFU bootloader)**. See "AT32 pyOCD" and "AT32 dfu-util".
+- **USB CDC Serial** over the USB-C port (Tools > USB, on by default). See "USB menu".
+- **Port recognition**: the IDE and `arduino-cli board list` name the USB port (VID 2E3C, PID 5740).
+- **Toolchain**: the core now uses `xpack-arm-none-eabi-gcc` 13.2.1-1.1, and the index has a native
+  Apple silicon (`arm64-apple-darwin`) entry for it.
+
+**The pyOCD upload method needs a one-time setup that the Boards Manager install does not do.** The
+other methods work straight after the install. For pyOCD you need both of these:
+
+1. `pyocd` 0.46.1 (`python3 -m venv "$HOME/Library/Application Support/AT32_STM32duino/pyocd-venv"`, then
+   `pip install pyocd==0.46.1` in it), or any `pyocd` on your `PATH`.
+2. Artery's AT32F403A_407 CMSIS pack, version 2.0.9 (`ArteryTek.AT32F403A_407_DFP.2.0.9.pack`, in Artery's
+   Keil add-on), copied with its SRAM size set to 96 KB (its `IRAM1` line says `0x38000`, the chip has
+   `0x18000` out of reset) as
+   `~/Library/Application Support/AT32_STM32duino/packs/ArteryTek.AT32F403A_407_DFP.2.0.9.ram96.pack`.
+   Without that edit the first flash write faults.
+
+`AT32_STM32duino/install.sh` and its `pyocd/make_pack.py` (the author's STM32duino helper repo, not part of
+this package) do both steps. Without them `tools/pyocd_upload.sh` stops with "Run AT32_STM32duino/install.sh
+first." and uploads nothing.
+
 ### Changes for macOS M1
 
 This fork includes the following changes specifically for macOS M1:
 
-- Addition of the ARM64 version of the GCC compiler (`xpack-arm-none-eabi-gcc-11.2.1-1.2-darwin-arm64`).
+- Addition of the ARM64 version of the GCC compiler (`xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-arm64` since
+  0.1.0, `11.2.1-1.2` in 0.0.9), listed under the index's `arm64-apple-darwin` host.
 - Inclusion of the Artery OpenOCD port, which provides versions for Windows, Linux, and macOS.
 - Addition of a shell script for the Artery ISP Console upload method. This script prints a message indicating that this upload method is currently not available for macOS.
 
