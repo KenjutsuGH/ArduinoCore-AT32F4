@@ -119,12 +119,56 @@ What changed so timing follows the menu:
 - The HICK divider in `at32f403a_407_clock.c` is now set when the PLL source is HICK (it was
   set for HEXT by mistake). The menu always uses HEXT.
 
-`millis()`, `Serial` (USART), `Wire` (I2C), the timers and `tone()` already read the clocks from
+`millis()`, the USARTs, `Wire` (I2C), the timers and `tone()` already read the clocks from
 the chip and needed no change.
 
 To check a board, open **File** -> **Examples** -> **01.Basics** -> **ClockCheck**. It prints the
-clocks over `Serial` (USART1: TX on PA9, RX on PA10, 115200 baud, through a USB-serial adapter),
-compares `micros()` with `millis()` over 5 s, times a busy loop and blinks PC13.
+clocks over `Serial` (see "USB menu"), compares `micros()` with `millis()` over 5 s, times a busy
+loop and blinks PC13.
+
+## USB menu (Serial over USB)
+
+**Tools** -> **USB** picks what `Serial` is:
+
+| USB menu | `Serial` | `Serial1` |
+| --- | --- | --- |
+| **CDC (Serial over USB)** (default) | the board's USB-C port | USART1 (TX PA9, RX PA10) |
+| **None (Serial = USART1 PA9/PA10)** | USART1 (TX PA9, RX PA10), as before | the same USART1 |
+
+With CDC, no USB-serial adapter is needed. The board appears as a USB serial port
+(`/dev/cu.usbmodem<serial>1` on a Mac, no driver needed) named "AT32F403A BlackPill", with
+Artery's virtual COM port IDs (VID `2E3C`, PID `5740`). Pick that port in the Serial Monitor.
+`Serial2` to `Serial8` are unchanged.
+
+How `Serial` behaves over USB:
+
+- USB starts before `setup()`, so the port is there even if the sketch never calls `Serial.begin()`.
+  `Serial.begin(baud)` does nothing; the baud rate does not matter over USB (`Serial.baud()` returns
+  the one the host program set).
+- `if (Serial)` (or `while (!Serial)`) is true once a program on the computer has the port open
+  (DTR set). `Serial.dtr()` and `Serial.rts()` read the two lines.
+- `Serial.write()` never blocks for long: it holds up to 512 bytes. When nobody reads the port and
+  the buffer is full, it waits 100 ms once, then drops output until the host reads again. Output from
+  before the port was opened is lost beyond those 512 bytes, so a sketch that prints once at start-up
+  should wait for `Serial` first, as ClockCheck does (`while (!Serial && millis() < 10000) {}`).
+- `Serial.flush()` waits until the computer has taken everything written.
+- Incoming data waits in a 256-byte buffer; when it is full the computer is held off, so no bytes are
+  lost if the sketch reads slowly. Tested with a 1 MB echo at every CPU speed: no lost or changed bytes
+  (about 330 kB/s each way at 72 MHz, 576 kB/s at 192 MHz and above).
+
+USB needs a 48 MHz clock. The PLL divider for USB goes to /4 at most, so 192 (/4), 144 (/3),
+120 (/2.5) and 72 MHz (/1.5) divide the PLL; 240 and 216 MHz use the chip's internal 48 MHz
+oscillator (HICK), which the ACC unit keeps trimmed against the computer's 1 ms USB frames.
+
+The USB stack is Artery's (`cores/arduino/usb`, from the AT32F403A_407 firmware library V2.0.9, with
+Artery's licence headers kept). Changes there are marked "T003": DTR and RTS are kept for `Serial`,
+the product string names the board, and `usb_conf.h` replaces the driver's two endpoint-flag clear
+macros with race-free ones (the originals could lose a transfer under load and stall the port).
+The USB interrupt is remapped to `USBFS_MAPL_IRQn`, so it does not share a line with CAN1.
+
+Uploading is not affected: the pyOCD method does not use a serial port, and DFU uses the chip's
+bootloader. The sketch's own USB port goes away while a new sketch is flashed and comes back when it
+starts.
 
 ## Development install (macOS)
 
@@ -141,10 +185,11 @@ Run it from the clone's root folder. The sketchbook folder is `directories.user`
 The compiler comes from any installed `xpack-arm-none-eabi-gcc` tool, for example the one the
 STM32 core installs; arduino-cli resolves it without the WeActStudio package.
 
-Compile from the command line with the speed in the board name:
+Compile from the command line with the speed and USB setting in the board name (`usb=CDC` or
+`usb=none`):
 
 ```bash
-arduino-cli compile -b WeActStudio:at32f403a:WeActStudioAT32F4:cpu_speed=240mhz libraries/Generic_Examples/examples/01.Basics/ClockCheck
+arduino-cli compile -b WeActStudio:at32f403a:WeActStudioAT32F4:cpu_speed=240mhz,usb=CDC libraries/Generic_Examples/examples/01.Basics/ClockCheck
 ```
 
 To undo the development install, remove the link (this removes the link only, not the clone):

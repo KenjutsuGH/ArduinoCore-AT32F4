@@ -6,9 +6,13 @@
  * then blinks PC13 once a second and prints a line each second.
  *
  * Board: "AT32F403ACGU7 BlackPill Boards", Tools > CPU speed: any of 72 to 240 MHz.
- * Serial: USART1, TX on PA9 and RX on PA10, 115200 baud. Wire a USB-serial adapter:
- * adapter RX to PA9, adapter TX to PA10, GND to GND. Without an adapter, read the
- * clockCheck* globals below over SWD with a debugger.
+ * Serial follows Tools > USB:
+ *   - "CDC (Serial over USB)" (default): the USB-C port. Open the board's port
+ *     (/dev/cu.usbmodem... on a Mac) in the Serial Monitor; the sketch waits up to
+ *     10 s for it before printing.
+ *   - "None": USART1, TX on PA9 and RX on PA10, 115200 baud. Wire a USB-serial
+ *     adapter: adapter RX to PA9, adapter TX to PA10, GND to GND.
+ * Without either, read the clockCheck* globals below over SWD with a debugger.
  *
  * What to compare between speeds:
  *   - "system_core_clock" and "F_CPU" both match the CPU speed menu.
@@ -169,11 +173,22 @@ static void timeBusyLoop()
 void setup()
 {
   pinMode(LED_BUILTIN, OUTPUT);
-  Serial.begin(115200);   // USART1: TX PA9, RX PA10
+  Serial.begin(115200);   // USB CDC, or USART1 (TX PA9, RX PA10) with Tools > USB = None
+#ifdef USBCON
+  // Wait for the host to open the port (DTR), so the first lines are not lost
+  uint32_t waitStart = millis();
+  while (!Serial && millis() - waitStart < 10000UL) {
+  }
+#endif
   delay(200);
 
   Serial.println();
   Serial.println("=== ClockCheck: WeAct AT32F403A BlackPill ===");
+#ifdef USBCON
+  Serial.println("Serial            = USB CDC");
+#else
+  Serial.println("Serial            = USART1 (PA9/PA10)");
+#endif
   printClocks();
   checkMicrosAgainstMillis();
   checkDelayMicroseconds();
