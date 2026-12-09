@@ -192,12 +192,17 @@ void SPIClass::setClock(uint32_t clock)
         SPI_MCLK_DIV_1024,
     };
     const uint8_t mapSize = sizeof(mclk_freq_div_map) / sizeof(mclk_freq_div_map[0]);
+    // Round the divider up to the next power of two, so the SPI clock never exceeds the request
+    // (120 MHz / 4 MHz = 30 gives /32 = 3.75 MHz, not /16 = 7.5 MHz).
     uint32_t clockDiv = SPI_Clock / clock;
+    if(SPI_Clock % clock)
+    {
+        clockDiv++;
+    }
     uint8_t mapIndex = 0;
 
-    while(clockDiv > 1)
+    while(mapIndex < mapSize - 1 && (1UL << mapIndex) < clockDiv)
     {
-        clockDiv = clockDiv >> 1;
         mapIndex++;
     }
 

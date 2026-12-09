@@ -15,8 +15,10 @@ This fork includes the following changes specifically for macOS M1:
 
 ### Supported Upload Methods
 
-Currently, the following upload method is supported:
+The following upload methods are supported:
 
+- **AT32 pyOCD (ST-Link/DAPLink)**: native on Apple silicon, no Rosetta, no serial port needed. This is the first entry in the menu, so it is the default.
+- **AT32 dfu-util (DFU bootloader)**: over the board's own USB-C port, no debug probe needed.
 - OpenOCD via a DAPLink adapter.
 - OpenOCD via a ST-Link adapter
 
@@ -44,7 +46,9 @@ For the purpose of this demonstration, navigate to **Files** -> **Examples** -> 
 
 <img src="images/UploadMethods.png" alt="Select Board" width="70%" height="70%">
 
-- The default option, **Artery DFU ISP**, is currently not supported on macOS and will produce the following error when attempting to upload to the board:
+- The default option, **AT32 pyOCD (ST-Link/DAPLink)**, flashes over SWD with [pyOCD](https://pyocd.io), so it needs an ST-Link or DAPLink adapter. See "AT32 pyOCD" below for the one-time setup.
+- **AT32 dfu-util (DFU bootloader)** flashes through the chip's USB DFU bootloader. See "AT32 dfu-util" below.
+- **Artery DFU ISP** is currently not supported on macOS and will produce the following error when attempting to upload to the board:
 
 <img src="images/DFU.png" alt="Artery DFU ISP" width="70%" height="70%">
 
@@ -56,6 +60,39 @@ For the purpose of this demonstration, navigate to **Files** -> **Examples** -> 
 
 <img src="images/OpenOCD_STLink.png" alt="Artery OpenOCD DAPLink" width="70%" height="70%"> 
 
+
+### AT32 pyOCD (ST-Link/DAPLink)
+
+`tools/pyocd_upload.sh` flashes `<sketch>.hex` to the AT32F403ACGU7 (pyOCD target `_at32f403acgu7`).
+It uses the pyOCD in `~/Library/Application Support/AT32_STM32duino/pyocd-venv` first, then `pyocd` on
+your `PATH`, and the patched Artery pack in `~/Library/Application Support/AT32_STM32duino/packs`
+(Artery lists 224 KB of SRAM, the chip has 96 KB, so the stock pack faults on the first write).
+
+One-time setup: run `install.sh` from the [AT32_STM32duino](../AT32_STM32duino) repo. It creates the venv
+and the patched pack. Without them the upload stops with "Run AT32_STM32duino/install.sh first.".
+Set `AT32_PYOCD_HOME` to use another folder than the default.
+
+Wiring (ST-Link or DAPLink to the board's SWD pins): SWDIO, SWCLK and GND. Connect the adapter's 3V3
+**only when the board's USB-C is unplugged**; with USB plugged in, leave 3V3 off so two supplies do not meet.
+No serial port is selected or needed. `arduino-cli upload -b WeActStudio:at32f403a:WeActStudioAT32F4:upload_method=AT32pyOCD ...`
+works too (tested with arduino-cli 1.6.0).
+
+### AT32 dfu-util (DFU bootloader)
+
+`tools/dfu_upload.sh` flashes `<sketch>.bin` to 0x08000000 with `dfu-util` (device `2e3c:df11`) and then
+leaves DFU mode so the sketch starts. It uses `dfu-util` from your `PATH` (`brew install dfu-util`), or
+the copy in the STM32 boards package (`~/Library/Arduino15/packages/STMicroelectronics/tools/STM32Tools/<version>/macosx/dfu-util`).
+
+Enter DFU mode before uploading:
+
+1. Plug the board's own USB-C port into the computer (data cable; adapter 3V3 unplugged).
+2. Hold **BOOT0**.
+3. Tap **NRST**.
+4. Release **BOOT0**.
+
+`dfu-util -l` should now list `[2e3c:df11]`. If it does not, the script says so and uploads nothing.
+`dfu-util` may print `dfuERROR ... firmware is corrupt` while it clears the bootloader's state; it
+recovers and the download continues. Only the flash at 0x08000000 is written, never the option bytes.
 
 ## CPU speed menu
 
@@ -76,6 +113,8 @@ What changed so timing follows the menu:
   lands between its two reads.
 - `pulseIn()` uses `system_core_clock`.
 - SPI clocks come from the real bus clocks: SPI1 from APB2, SPI2 and SPI3 from APB1.
+  `SPIClass::setClock()` rounds the divider up, so the SPI clock never exceeds the request
+  (4 MHz on a 120 MHz bus gives 3.75 MHz, not 7.5 MHz).
 - The PWM frequency limit uses the timer clock instead of `F_CPU`.
 - The HICK divider in `at32f403a_407_clock.c` is now set when the PLL source is HICK (it was
   set for HEXT by mistake). The menu always uses HEXT.
