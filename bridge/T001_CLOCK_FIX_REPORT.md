@@ -5,7 +5,7 @@
 | Result | DONE |
 | Branch | t001-clock-fix |
 | Commits | see `git log --oneline --grep T001` |
-| Pushed / merged | see the last line of the Claude Code session (header said ask for both) |
+| Pushed / merged | merged to main (`T001: merge t001-clock-fix`) and pushed with the task branch (header said ask; Pieter said yes) |
 | Build | 12 of 12 compiles OK (Blink and ClockCheck at 240/216/192/144/120/72); 0 warnings from touched files. Each build has the same 2 linker warnings as the untouched baseline (newlib `_link`, RWX LOAD segment) |
 | Tests | no test suite; hardware: ClockCheck at 240 and 72 MHz checked over SWD, all values as expected |
 | Model used | opus (Opus 5.5), effort as launched |
