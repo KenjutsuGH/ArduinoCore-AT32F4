@@ -32,6 +32,11 @@
 
 static volatile uint32_t SystemTickCount = 0;
 
+/* Taken from the real core clock at Delay_Init(), so micros() and delay_us()
+ * follow the CPU speed menu instead of the compile-time F_CPU. */
+static uint32_t SysTickLoad = 1;
+static uint32_t CyclesPerMicrosecond = 1;
+
 /**
   * @brief  系统滴答定时器初始化，定时1ms
   * @param  无
@@ -40,7 +45,9 @@ static volatile uint32_t SystemTickCount = 0;
 void Delay_Init(void)
 {
     system_core_clock_update();
-    SysTick_Config(SYSTICK_LOAD_VALUE);
+    SysTickLoad = SYSTICK_LOAD_VALUE;
+    CyclesPerMicrosecond = system_core_clock / 1000000U;
+    SysTick_Config(SysTickLoad);
     NVIC_SetPriority(SysTick_IRQn, SYSTICK_PRIORITY);
 }
 
@@ -71,7 +78,19 @@ uint32_t millis(void)
   */
 uint32_t micros(void)
 {
-    return (SYSTICK_MILLIS * 1000 + (SYSTICK_LOAD_VALUE - SysTick->VAL) / CYCLES_PER_MICROSECOND);
+    uint32_t ticks;
+    uint32_t val;
+
+    /* read the tick count and the counter as one pair: if the SysTick
+     * interrupt ran between the two reads, read them again */
+    do
+    {
+        ticks = SystemTickCount;
+        val = SysTick->VAL;
+    }
+    while(ticks != SystemTickCount);
+
+    return (ticks * SYSTICK_TICK_INTERVAL * 1000 + (SysTickLoad - val) / CyclesPerMicrosecond);
 }
 
 /**
@@ -97,7 +116,7 @@ void delay_ms(uint32_t ms)
 void delay_us(uint32_t us)
 {
     uint32_t total = 0;
-    uint32_t target = CYCLES_PER_MICROSECOND * us;
+    uint32_t target = CyclesPerMicrosecond * us;
     int last = SysTick->VAL;
     int now = last;
     int diff = 0;
@@ -110,7 +129,7 @@ start:
     }
     else
     {
-        total += diff + SYSTICK_LOAD_VALUE;
+        total += diff + SysTickLoad;
     }
     if(total > target)
     {

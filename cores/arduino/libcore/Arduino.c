@@ -219,7 +219,7 @@ uint32_t pulseIn(uint32_t pin, uint32_t state, uint32_t timeout)
     // convert the timeout from microseconds to a number of times through
     // the initial loop; it takes 16 clock cycles per iteration.
     uint32_t numloops = 0;
-    uint32_t maxloops =  timeout * ( F_CPU / 16000000);
+    uint32_t maxloops =  timeout * ( system_core_clock / 16000000);
     volatile uint32_t dummyWidth = 0;
 
     if(!IS_PIN(pin))
@@ -258,7 +258,7 @@ uint32_t pulseIn(uint32_t pin, uint32_t state, uint32_t timeout)
     // Excluding time taking up by the interrupts, it needs 16 clock cycles to look through the last while loop
     // 5 is added as a fiddle factor to correct for interrupts etc. But ultimately this would only be accurate if it was done ona hardware timer
 
-    return (uint32_t)( ( (unsigned long long)(width + 5) *  (unsigned long long) 16000000.0) / (unsigned long long)F_CPU );
+    return (uint32_t)( ( (unsigned long long)(width + 5) *  (unsigned long long) 16000000.0) / (unsigned long long)system_core_clock );
 }
 
 /**
