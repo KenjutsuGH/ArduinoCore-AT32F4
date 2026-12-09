@@ -113,6 +113,7 @@ void     yield(void);
 #  include "WMath.h"
 #  include <Tone.h>
 #  include <HardwareSerial.h>
+#  include <USBSerial.h>
 #endif
 
 #endif

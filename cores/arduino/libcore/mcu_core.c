@@ -23,6 +23,10 @@
 
 #include "mcu_core.h"
 
+#ifdef USBCON
+void USBSerial_Init(void);   /* USBSerial.cpp */
+#endif
+
 void Core_Init(void)
 {
     system_clock_config();
@@ -30,4 +34,8 @@ void Core_Init(void)
     GPIO_JTAG_Disable();
     Delay_Init();
     ADCx_Init(ADC1);
+#ifdef USBCON
+    /* Tools > USB = CDC: start USB so the port is there before setup() */
+    USBSerial_Init();
+#endif
 }

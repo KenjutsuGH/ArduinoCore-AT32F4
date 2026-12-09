@@ -332,11 +332,18 @@ size_t HardwareSerial::write(uint8_t n)
 }
 
 #if SERIAL_1_ENABLE
+#  ifdef USBCON
+HardwareSerial Serial1(SERIAL_1_USART);
+#    define SERIAL_1_OBJECT Serial1
+#  else
 HardwareSerial Serial(SERIAL_1_USART);
+HardwareSerial &Serial1 = Serial;
+#    define SERIAL_1_OBJECT Serial
+#  endif
 
 extern "C" SERIAL_1_IRQ_HANDLER_DEF()
 {
-    Serial.IRQHandler();
+    SERIAL_1_OBJECT.IRQHandler();
 }
 #endif
 

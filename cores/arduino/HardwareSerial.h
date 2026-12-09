@@ -116,7 +116,14 @@ private:
 };
 
 #if SERIAL_1_ENABLE
+/* USART1 (TX PA9, RX PA10). With Tools > USB set to CDC, Serial is the USB port
+   (USBSerial.h) and USART1 is Serial1 only; otherwise Serial and Serial1 are both USART1. */
+#  ifdef USBCON
+extern HardwareSerial Serial1;
+#  else
 extern HardwareSerial Serial;
+extern HardwareSerial &Serial1;
+#  endif
 #endif
 
 #if SERIAL_2_ENABLE

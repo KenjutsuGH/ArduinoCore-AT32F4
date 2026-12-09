@@ -1,6 +1,7 @@
 # 
 menu.upload_method=Upload method
 menu.cpu_speed=CPU speed
+menu.usb=USB
 
 WeActStudioAT32F4.name=AT32F403ACGU7 BlackPill Boards
 WeActStudioAT32F4.build.mcu=cortex-m4
@@ -42,6 +43,14 @@ WeActStudioAT32F4.menu.cpu_speed.72mhz=72 MHz
 WeActStudioAT32F4.menu.cpu_speed.72mhz.build.f_cpu=72000000L
 WeActStudioAT32F4.menu.cpu_speed.72mhz.build.f_pll_mult=CRM_PLL_MULT_9
 WeActStudioAT32F4.menu.cpu_speed.72mhz.build.f_pll_output_range=CRM_PLL_OUTPUT_RANGE_LE72MHZ
+
+# USB: the first entry is the default. CDC makes Serial the USB-C port (USBSerial,
+# VID 2E3C PID 5740) and leaves USART1 as Serial1. USB needs 48 MHz: 72/120/144/192 MHz
+# divide the PLL, 216/240 MHz use HICK 48 MHz trimmed by the ACC (cores/arduino/USBSerial.cpp).
+WeActStudioAT32F4.menu.usb.CDC=CDC (Serial over USB)
+WeActStudioAT32F4.menu.usb.CDC.build.usb_flags=-DUSBCON -DUSBD_USE_CDC
+WeActStudioAT32F4.menu.usb.none=None (Serial = USART1 PA9/PA10)
+WeActStudioAT32F4.menu.usb.none.build.usb_flags=
 
 # The first entry is the default. No serial port is needed for the pyOCD method.
 WeActStudioAT32F4.menu.upload_method.AT32pyOCD=AT32 pyOCD (ST-Link/DAPLink)
