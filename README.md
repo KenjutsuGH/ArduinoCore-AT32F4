@@ -138,6 +138,7 @@ loop and blinks PC13.
 With CDC, no USB-serial adapter is needed. The board appears as a USB serial port
 (`/dev/cu.usbmodem<serial>1` on a Mac, no driver needed) named "AT32F403A BlackPill", with
 Artery's virtual COM port IDs (VID `2E3C`, PID `5740`). Pick that port in the Serial Monitor.
+The IDE and `arduino-cli board list` recognise these IDs and name the port "AT32F403ACGU7 BlackPill Boards".
 `Serial2` to `Serial8` are unchanged.
 
 How `Serial` behaves over USB:

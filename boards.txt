@@ -4,6 +4,12 @@ menu.cpu_speed=CPU speed
 menu.usb=USB
 
 WeActStudioAT32F4.name=AT32F403ACGU7 BlackPill Boards
+# Port recognition: the USB CDC port (VID 2E3C, PID 5740) is named after this board.
+# Legacy keys (older IDE and arduino-cli) and the pluggable-discovery keys (current).
+WeActStudioAT32F4.vid.0=0x2E3C
+WeActStudioAT32F4.pid.0=0x5740
+WeActStudioAT32F4.upload_port.0.vid=0x2E3C
+WeActStudioAT32F4.upload_port.0.pid=0x5740
 WeActStudioAT32F4.build.mcu=cortex-m4
 # CPU speed: HEXT 8 MHz crystal straight into the PLL (no pre-divider).
 # SCLK = 8 MHz x multiplier; AHB /1, APB1 /2, APB2 /2 (at32f403a_407_clock.c).
