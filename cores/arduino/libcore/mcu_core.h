@@ -23,7 +23,11 @@
 #ifndef __MCU_CORE_H
 #define __MCU_CORE_H
 
+#ifdef AT32F402_405_SERIES
+#include "at32f402_405_clock.h"
+#else
 #include "at32f403a_407_clock.h"
+#endif
 
 #define sei() __set_PRIMASK(0)
 #define cli() __set_PRIMASK(1)

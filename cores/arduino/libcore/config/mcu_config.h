@@ -36,6 +36,22 @@
 #define SERIAL_SUBPRIORITY_DEFAULT          3
 #define SERIAL_CONFIG_DEFAULT               SERIAL_8N1
 
+#ifdef AT32F402_405_SERIES
+/* T007, AT32F405 board: USART1 on PA9 (TX) / PA10 (RX) and USART2 on PA2 (TX) /
+   PA3 (RX), both MUX7 (RM AT32F402_405 table 6-1). The other UARTs are not set up yet. */
+#define SERIAL_1_ENABLE                     1
+#  define SERIAL_1_USART                    USART1
+#  define SERIAL_1_IRQ_HANDLER_DEF()        void USART1_IRQHandler(void)
+#define SERIAL_2_ENABLE                     1
+#  define SERIAL_2_USART                    USART2
+#  define SERIAL_2_IRQ_HANDLER_DEF()        void USART2_IRQHandler(void)
+#define SERIAL_3_ENABLE                     0
+#define SERIAL_4_ENABLE                     0
+#define SERIAL_5_ENABLE                     0
+#define SERIAL_6_ENABLE                     0
+#define SERIAL_7_ENABLE                     0
+#define SERIAL_8_ENABLE                     0
+#else
 #define SERIAL_1_ENABLE                     1
 #if SERIAL_1_ENABLE
 #  define SERIAL_1_USART                    USART1
@@ -83,6 +99,7 @@
 #  define SERIAL_8_UART                    UART8
 #  define SERIAL_8_IRQ_HANDLER_DEF()        void UART8_IRQHandler(void)
 #endif
+#endif /* AT32F402_405_SERIES */
 
 /* Wire (Software I2C) */
 #define WIRE_USE_FULL_SPEED_I2C             0

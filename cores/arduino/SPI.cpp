@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * MIT License
  * Copyright (c) 2017 - 2022 _VIFEXTech
@@ -441,3 +442,4 @@ SPIClass SPI_2(SPI_CLASS_2_SPI);
 #if SPI_CLASS_3_ENABLE
 SPIClass SPI_3(SPI_CLASS_3_SPI);
 #endif
+#endif /* AT32F402_405_SERIES */

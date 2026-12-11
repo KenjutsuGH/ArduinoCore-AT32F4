@@ -27,8 +27,8 @@
 
 #define TONE_DURATION_INFINITE  0xFFFFFFFFU
 
-void toneSetTimer(tmr_type* TIMx);
-void tone(uint8_t pin, uint32_t freq, uint32_t duration = TONE_DURATION_INFINITE);
-void noTone(uint8_t pin);
+void toneSetTimer(tmr_type* TIMx) AT32_NOT_ON_F405("toneSetTimer()");
+void tone(uint8_t pin, uint32_t freq, uint32_t duration = TONE_DURATION_INFINITE) AT32_NOT_ON_F405("tone()");
+void noTone(uint8_t pin) AT32_NOT_ON_F405("noTone()");
 
 #endif

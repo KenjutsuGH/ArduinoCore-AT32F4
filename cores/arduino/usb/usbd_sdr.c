@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /**
   **************************************************************************
   * @file     usbd_sdr.c
@@ -533,3 +534,4 @@ usb_sts_type usbd_endpoint_request(usbd_core_type *udev)
   * @}
   */
 
+#endif /* AT32F402_405_SERIES */

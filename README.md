@@ -202,6 +202,56 @@ Uploading is not affected: the pyOCD method does not use a serial port, and DFU 
 bootloader. The sketch's own USB port goes away while a new sketch is flashed and comes back when it
 starts.
 
+## AT32F405 board
+
+**Work in progress, not tested on hardware yet.** The board **AT32F405CCT7 CoreBoard (WeAct)** is the
+WeAct AT32F405 48-pin core board: AT32F405CCT7, 216 MHz, 12 MHz crystal, 256 KB flash, 96 KB of
+its 102 KB RAM used (the 96 KB that stays when SRAM parity check is on). This first stage compiles;
+what it can do so far:
+
+| Feature | AT32F405 board |
+| --- | --- |
+| Clock, CPU speed menu | yes: 216 MHz (default), 192, 144, 120, 108 or 72 MHz |
+| `millis()`, `micros()`, `delay()`, `delayMicroseconds()` | yes (SysTick, as on the F403A) |
+| `pinMode()`, `digitalWrite()`, `digitalRead()`, `shiftOut()`, `shiftIn()`, `pulseIn()` | yes |
+| `Serial` | USART1: TX PA9, RX PA10 |
+| `Serial2` | USART2: TX PA2, RX PA3 |
+| `Wire` | the core's software I2C (PB6 SCL, PB7 SDA) compiles; untested |
+| `analogRead()`, `analogWrite()` / PWM, `attachInterrupt()`, `tone()` | not yet: calling one stops the build with "... is not supported on the AT32F405 board yet" |
+| `SPI`, `SoftwareSerial` | not yet: including the header stops the build with the same message |
+| USB (Serial over USB) | not yet. The board's USB-C goes to the F405's high-speed OTG port (OTGHS1), not to PA11/PA12 |
+
+Board pins (schematic `WeAct-AT32F405CxTx_Coreboard_V10`): LED on **PC13**, lit when LOW
+(`LED_BUILTIN`); the KEY button is on **PF11** (the BOOT0 pin), HIGH while pressed (`USER_BTN`).
+PC13 to PC15 can only sink a little current (datasheet note 4), which is how the LED is wired.
+
+**CPU speed**: the 12 MHz crystal feeds the PLL with pre-divider 1; speed = 12 MHz x NS / FP and
+the USB clock 12 MHz x NS / FU = 48 MHz at every speed (values in `boards.txt`, checked at compile
+time in `cores/arduino/libcore/at32f402_405_clock.c`). AHB and APB2 run at the CPU clock, APB1 at
+half (at most 120 MHz). Flash wait states are one per 32 MHz, and the LDO is raised to 1.3 V above
+192 MHz (reference manual 3.5 and 5.8.1, datasheet table 15).
+
+**Upload**: only **AT32 pyOCD (ST-Link/DAPLink)** for now, through `tools/pyocd_upload_f405.sh`.
+It needs Artery's AT32F402_405 device pack, which nothing here installs: get the Keil5 AT32MCU
+add-on that lists the AT32F402/405 from Artery's own site (www.arterytek.com) and copy
+`ArteryTek.AT32F402_405_DFP.<version>.pack` into
+`~/Library/Application Support/AT32_STM32duino/packs/`. The script takes the newest such pack and
+looks up the AT32F405CCT7 target in it. There is no DFU method yet: the chip has a USB DFU
+bootloader (on OTGHS1 with the 12 MHz crystal, datasheet 2.5), but no Artery document here gives
+its USB vendor and product ID.
+
+**First check on the board**: **File** -> **Examples** -> **01.Basics** -> **ClockCheck405** prints
+the clocks, PLL, LDO and flash settings over `Serial` (USART1, 115200 baud), counts CPU cycles
+against `millis()`, and blinks the LED. **HelloSerial** works on both boards.
+
+**How the core holds two chip families**: the F405 board's `build.extra_flags` defines
+`AT32F402_405_SERIES`; files in `cores/arduino` that are AT32F403A-only are wrapped in
+`#ifndef AT32F402_405_SERIES`, and the few shared files pick the right headers with `#ifdef`. The
+F405 board sets its own include paths (`compiler.FrameLib.c.flags`) to Artery's AT32F402/405
+library in `system/AT32F402_405`, and its variant `variants/AT32F405CCT7` holds the startup
+file, linker script, pin map and `FrameLib.a`. Rebuild that archive after changing the library
+with `sh system/AT32F402_405/build_framelib.sh`. The AT32F403A build is unchanged.
+
 ## Development install (macOS)
 
 To work on this core from a clone, link the clone into the sketchbook instead of installing it

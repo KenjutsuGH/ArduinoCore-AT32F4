@@ -23,6 +23,10 @@
 #ifndef __SPI_H
 #define __SPI_H
 
+#ifdef AT32F402_405_SERIES
+#error "SPI is not supported on the AT32F405 board yet (README: AT32F405 board)"
+#endif
+
 #include "Arduino.h"
 
 #ifndef LSBFIRST

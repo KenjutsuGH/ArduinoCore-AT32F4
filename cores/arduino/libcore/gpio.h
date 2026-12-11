@@ -58,6 +58,10 @@ extern "C" {
 #define togglePin(Pin)              GPIO_TOGGLE(PIN_MAP[Pin].GPIOx, PIN_MAP[Pin].GPIO_Pin_x)
 
 #define LED_BUILTIN PC13
+#ifdef AT32F402_405_SERIES
+/* T007: WeAct AT32F405 core board KEY (SW2) is on PF11/BOOT0, reads HIGH when pressed */
+#  define USER_BTN PF11
+#endif
 
 typedef enum
 {

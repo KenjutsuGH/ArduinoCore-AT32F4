@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /**
   **************************************************************************
   * @file     at32f403a_407_clock.c
@@ -101,3 +102,4 @@ void system_clock_config(void)
   /* update system_core_clock global variable */
   system_core_clock_update();
 }
+#endif /* AT32F402_405_SERIES */

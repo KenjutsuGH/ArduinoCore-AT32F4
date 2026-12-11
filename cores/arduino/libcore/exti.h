@@ -41,13 +41,13 @@ void EXTIx_Init(
     exint_polarity_config_type line_polarity,
     uint8_t PreemptionPriority,
     uint8_t SubPriority
-);
+) AT32_NOT_ON_F405("EXTIx_Init()");
 void attachInterrupt(
     uint8_t Pin,
     EXTI_CallbackFunction_t Function,
     exint_polarity_config_type polarity_config
-);
-void detachInterrupt(uint8_t Pin);
+) AT32_NOT_ON_F405("attachInterrupt()");
+void detachInterrupt(uint8_t Pin) AT32_NOT_ON_F405("detachInterrupt()");
 
 #ifdef __cplusplus
 }

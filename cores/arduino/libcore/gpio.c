@@ -22,6 +22,8 @@
  */
 #include "gpio.h"
 
+/* T007: the F405 board's PIN_MAP is in its variant (variants/AT32F405CCT7/pins_AT32F405CCT7.c) */
+#ifndef AT32F402_405_SERIES
 const PinInfo_TypeDef PIN_MAP[PIN_MAX] =
 {
     /*GPIO_Type* GPIOx;  //对应GPIOx地址
@@ -172,6 +174,7 @@ const PinInfo_TypeDef PIN_MAP[PIN_MAX] =
     {GPIOG, NULL, NULL, GPIO_Pin_15, 0, ADC_CHANNEL_X}, /* PG15 */
 #endif /*GPIOG*/
 };
+#endif /* AT32F402_405_SERIES */
 
 /**
   * @brief  GPIO初始化
@@ -270,8 +273,13 @@ void GPIOx_Init(
   */
 void GPIO_JTAG_Disable(void)
 {
+#ifndef AT32F402_405_SERIES
     crm_periph_clock_enable(CRM_IOMUX_PERIPH_CLOCK, TRUE);
     gpio_pin_remap_config(SWJTAG_GMUX_010, TRUE);
+#else
+    /* T007: nothing to do on the F405. Its pins have no IOMUX remap; after reset only
+       PA13/PA14 are SWD, and pinMode() on any other pin makes it a GPIO. */
+#endif
 }
 
 /**

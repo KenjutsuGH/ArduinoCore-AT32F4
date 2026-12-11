@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * MIT License
  * Copyright (c) 2017 - 2022 _VIFEXTech
@@ -126,3 +127,4 @@ void noTone(uint8_t pin)
     Tone_Pin = NOT_A_PIN;
     Tone_ToggleCounter = 0;
 }
+#endif /* AT32F402_405_SERIES */

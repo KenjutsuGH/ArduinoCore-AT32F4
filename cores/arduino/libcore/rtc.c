@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * MIT License
  * Copyright (c) 2017 - 2022 _VIFEXTech
@@ -301,3 +302,4 @@ uint8_t RTC_GetWeek(uint16_t year, uint8_t month, uint8_t day)
         temp2--;
     return(temp2 % 7);
 }
+#endif /* AT32F402_405_SERIES */

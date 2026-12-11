@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /**
   **************************************************************************
   * @file     cdc_class.c
@@ -450,3 +451,4 @@ static void usb_vcp_cmd_process(void *udev, uint8_t cmd, uint8_t *buff, uint16_t
   * @}
   */
 
+#endif /* AT32F402_405_SERIES */

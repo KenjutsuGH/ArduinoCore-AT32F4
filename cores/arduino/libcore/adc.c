@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * MIT License
  * Copyright (c) 2017 - 2022 _VIFEXTech
@@ -253,3 +254,4 @@ uint16_t ADC_DMA_GetValue(uint8_t ADC_Channel)
 
     return ADC_DMA_ConvertedValue[index];
 }
+#endif /* AT32F402_405_SERIES */

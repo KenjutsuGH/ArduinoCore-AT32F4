@@ -121,6 +121,55 @@ void HardwareSerial::begin(
     uint16_t Tx_Pin, Rx_Pin;
     IRQn_Type USARTx_IRQn;
 
+#ifdef AT32F402_405_SERIES
+    /* T007: F4-style pins. Both pins are muxed to the USART (MUX7, RM AT32F402_405
+       table 6-1); RX has to be in MUX mode too, an input-mode pin is not connected. */
+    gpio_pins_source_type Tx_Source, Rx_Source;
+
+    if(_USARTx == USART1)
+    {
+        GPIOx = GPIOA;
+        Tx_Pin = GPIO_Pin_9;
+        Rx_Pin = GPIO_Pin_10;
+        Tx_Source = GPIO_PINS_SOURCE9;
+        Rx_Source = GPIO_PINS_SOURCE10;
+        USARTx_IRQn = USART1_IRQn;
+
+        crm_periph_clock_enable(CRM_GPIOA_PERIPH_CLOCK, TRUE);
+        crm_periph_clock_enable(CRM_USART1_PERIPH_CLOCK, TRUE);
+    }
+    else if(_USARTx == USART2)
+    {
+        GPIOx = GPIOA;
+        Tx_Pin = GPIO_Pin_2;
+        Rx_Pin = GPIO_Pin_3;
+        Tx_Source = GPIO_PINS_SOURCE2;
+        Rx_Source = GPIO_PINS_SOURCE3;
+        USARTx_IRQn = USART2_IRQn;
+
+        crm_periph_clock_enable(CRM_GPIOA_PERIPH_CLOCK, TRUE);
+        crm_periph_clock_enable(CRM_USART2_PERIPH_CLOCK, TRUE);
+    }
+    else
+    {
+        return;
+    }
+
+    gpio_pin_mux_config(GPIOx, Tx_Source, GPIO_MUX_7);
+    gpio_pin_mux_config(GPIOx, Rx_Source, GPIO_MUX_7);
+
+    gpio_default_para_init(&gpio_init_struct);
+    gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
+    gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
+    gpio_init_struct.gpio_mode = GPIO_MODE_MUX;
+    gpio_init_struct.gpio_pins = Tx_Pin;
+    gpio_init_struct.gpio_pull = GPIO_PULL_NONE;
+    gpio_init(GPIOx, &gpio_init_struct);
+
+    gpio_init_struct.gpio_pins = Rx_Pin;
+    gpio_init_struct.gpio_pull = GPIO_PULL_UP;
+    gpio_init(GPIOx, &gpio_init_struct);
+#else
     if(_USARTx == USART1)
     {
         GPIOx = GPIOA;
@@ -229,6 +278,7 @@ void HardwareSerial::begin(
 	gpio_init_struct.gpio_pins = Rx_Pin;
 	gpio_init_struct.gpio_pull = GPIO_PULL_UP;
 	gpio_init(GPIOx, &gpio_init_struct);
+#endif /* AT32F402_405_SERIES */
 
     usart_init(_USARTx, baudRate, SERIAL_ConfigGrp[config].data_bit, SERIAL_ConfigGrp[config].stop_bit);
     usart_parity_selection_config(_USARTx, SERIAL_ConfigGrp[config].parity_selection);
