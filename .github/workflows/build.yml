@@ -6,8 +6,11 @@ name: Build
 # itself is this checkout, linked in as the sketchbook's hardware/KenjutsuGH/at32,
 # which takes precedence over the installed copy of the same platform.
 
+# Pushes to any branch and pull requests only. With a branches filter and no tags filter,
+# GitHub does not run the workflow for tag pushes, so a release tag gives no extra run.
 on:
   push:
+    branches: ['**']
   pull_request:
 
 permissions:
@@ -17,7 +20,6 @@ jobs:
   compile:
     runs-on: ubuntu-latest
     env:
-      INDEX_URL: https://raw.githubusercontent.com/KenjutsuGH/ArduinoCore-AT32F4/main/package_at32_index.json
       EXAMPLES: libraries/Generic_Examples/examples/01.Basics
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +28,12 @@ jobs:
         uses: arduino/setup-arduino-cli@v2
 
       - name: Install the toolchain from the Boards Manager index
+        # The index comes from this checkout, not from raw.githubusercontent.com: the raw URL is
+        # cached for 5 minutes, so a run right after a push could read the previous index. This
+        # way every commit is tested with its own index. The platform zip and the toolchain it
+        # names still download from GitHub releases and xPack.
         run: |
+          INDEX_URL="file://$GITHUB_WORKSPACE/package_at32_index.json"
           arduino-cli core update-index --additional-urls "$INDEX_URL"
           arduino-cli core install KenjutsuGH:at32 --additional-urls "$INDEX_URL"
 

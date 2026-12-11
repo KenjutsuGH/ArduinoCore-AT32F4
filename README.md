@@ -335,6 +335,14 @@ rm ~/Documents/Arduino/hardware/KenjutsuGH/at32
 rmdir ~/Documents/Arduino/hardware/KenjutsuGH
 ```
 
+**The link hides the Boards Manager release.** While the link exists, the IDE and arduino-cli
+use the development core and hide the Boards Manager release of KenjutsuGH:at32, because both
+have the same `packager:arch`: the Boards Manager does not list it, and
+`arduino-cli core search` or `core install KenjutsuGH:at32` reports it as not found. To test or
+install the release, remove the link with the commands above and choose **Tools** ->
+**Reload Board Data**. Afterwards, put the link back with the commands at the top of this section
+and reload the board data again.
+
 A development install made before the rename sits at `hardware/WeActStudio/at32f403a`; remove that
 link the same way, or the IDE lists the boards twice.
 
