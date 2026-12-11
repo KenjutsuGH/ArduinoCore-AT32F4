@@ -33,7 +33,10 @@ void Core_Init(void)
     nvic_priority_group_config(NVIC_PRIORITY_GROUP_2);
     GPIO_JTAG_Disable();
     Delay_Init();
+#ifndef AT32F402_405_SERIES
+    /* T007: no ADC on the F405 yet (README, "AT32F405 board") */
     ADCx_Init(ADC1);
+#endif
 #ifdef USBCON
     /* Tools > USB = CDC: start USB so the port is there before setup() */
     USBSerial_Init();

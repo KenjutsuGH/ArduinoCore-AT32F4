@@ -33,6 +33,10 @@
 #ifndef SOFTWARESERIAL_H
 #define SOFTWARESERIAL_H
 
+#ifdef AT32F402_405_SERIES
+#error "SoftwareSerial is not supported on the AT32F405 board yet (README: AT32F405 board)"
+#endif
+
 #include <Arduino.h>
 
 /******************************************************************************

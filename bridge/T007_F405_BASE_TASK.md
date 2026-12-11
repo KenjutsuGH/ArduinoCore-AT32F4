@@ -34,7 +34,8 @@ so nothing is tested on hardware and the F403A must keep working exactly as now.
    where possible).
 2. Add the AT32F402/405 firmware library and CMSIS from the board repo's example (keep Artery's
    licence headers), a variant `AT32F405CCT7` (startup, linker script for 256 KB / 96 KB, pin map
-   from the schematic: LED and button pins named in the report with the schematic page), and a board
+   from the schematic: LED and button pins named in the report with the schematic page; give its
+   `.preinit_array`, `.init_array` and `.fini_array` the `READONLY` keyword as T006 did), and a board
    entry "AT32F405CCT7 CoreBoard (WeAct)" with a CPU speed menu (216 default, plus lower speeds the
    reference manual allows; PLL values from Artery's clock code and the RM).
 3. First stage of libcore for F405: clock, SysTick millis/micros/delay, GPIO digital I/O,

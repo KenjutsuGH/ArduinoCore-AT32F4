@@ -23,9 +23,26 @@
 #ifndef __MCU_TYPE_H
 #define __MCU_TYPE_H
 
+/* T007: AT32F402_405_SERIES comes from the F405 board's build.extra_flags (boards.txt);
+   without it this is the AT32F403A build, unchanged. */
+#ifdef AT32F402_405_SERIES
+#include "at32f402_405.h"
+#include "at32f402_405_conf.h"
+#else
 #include "at32f403a_407.h"
 #include "at32f403a_407_conf.h"
+#endif
 #include "config/mcu_config.h"
+
+/* T007: marks an Arduino function the F405 board does not have yet. A sketch that calls
+   it stops at compile time with this message, instead of linking a function that does
+   nothing. Empty for the AT32F403A. */
+#ifdef AT32F402_405_SERIES
+#  define AT32_NOT_ON_F405(f) \
+     __attribute__((error(f " is not supported on the AT32F405 board yet (README: AT32F405 board)")))
+#else
+#  define AT32_NOT_ON_F405(f)
+#endif
 
 #define __AT32__
 #define __AT32F4__

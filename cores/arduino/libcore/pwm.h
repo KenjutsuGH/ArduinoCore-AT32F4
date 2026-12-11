@@ -31,8 +31,8 @@ extern "C" {
     
 #define pwmWrite(pin, value) PWM_Write(pin, value)
 
-uint8_t PWM_Init(uint8_t Pin, uint32_t Resolution, uint32_t Frequency);
-void PWM_Write(uint8_t Pin, uint32_t Value);
+uint8_t PWM_Init(uint8_t Pin, uint32_t Resolution, uint32_t Frequency) AT32_NOT_ON_F405("PWM_Init()");
+void PWM_Write(uint8_t Pin, uint32_t Value) AT32_NOT_ON_F405("PWM_Write()/pwmWrite()");
 
 #ifdef __cplusplus
 }

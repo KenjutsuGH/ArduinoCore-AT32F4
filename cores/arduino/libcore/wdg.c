@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * MIT License
  * Copyright (c) 2017 - 2022 _VIFEXTech
@@ -94,3 +95,4 @@ void WDG_ReloadCounter(void)
 {
     wdt_counter_reload();
 }
+#endif /* AT32F402_405_SERIES */

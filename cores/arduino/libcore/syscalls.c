@@ -4,8 +4,13 @@
   * Implementation of newlib syscall.
   *
   */
+#ifdef AT32F402_405_SERIES
+#include "at32f402_405.h"
+#include "at32f402_405_conf.h"
+#else
 #include "at32f403a_407.h"
 #include "at32f403a_407_conf.h"
+#endif
 #if defined (  __GNUC__  ) /* GCC CS3 */
   #include <sys/stat.h>
 #endif

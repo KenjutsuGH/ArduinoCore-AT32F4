@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * SoftwareSerial.cpp (formerly NewSoftSerial.cpp)
  *
@@ -421,3 +422,4 @@ void SoftwareSerial::setInterruptPriority(uint32_t preemptPriority, uint32_t sub
 {
 
 }
+#endif /* AT32F402_405_SERIES */

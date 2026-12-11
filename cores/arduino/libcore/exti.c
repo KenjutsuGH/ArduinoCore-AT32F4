@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /*
  * MIT License
  * Copyright (c) 2017 - 2022 _VIFEXTech
@@ -233,3 +234,4 @@ void EXINT15_10_IRQHandler(void)
     EXTIx_IRQHANDLER(14);
     EXTIx_IRQHANDLER(15);
 }
+#endif /* AT32F402_405_SERIES */

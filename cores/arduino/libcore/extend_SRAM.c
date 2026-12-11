@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /**
   ******************************************************************************
   * File   : SRAM/extend_SRAM/EXTEND_SRAM/extend_SRAM.c
@@ -101,3 +102,4 @@ void extend_sram(void)
   * @}
   */ 
   
+#endif /* AT32F402_405_SERIES */

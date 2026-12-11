@@ -32,6 +32,15 @@ compiler.c.elf.extra_flags=-specs=nosys.specs -specs=nano.specs {compiler.combin
 build.common_flags=-mthumb
 ## Set by the board's USB menu (boards.txt); empty means no USB
 build.usb_flags=
+## T007: set by the AT32F405 board's CPU speed menu (PLL values); empty for the F403A board.
+## The F403A board sets the f_pll_* / f_*_div values below; these defaults only fill the
+## recipe for boards that do not use them (the F405).
+build.clock_flags=
+build.f_pll_clock_source=0
+build.f_pll_mult=0
+build.f_pll_output_range=0
+build.f_hext_div=0
+build.f_hsi_div=0
 
 ##===============================================##
 ## In there,set the include path,for FrameLib use
@@ -42,9 +51,9 @@ compiler.FrameLib.c.flags="-I{build.system.path}/Drivers/CMSIS/Include" "-I{buil
 
 recipe.S.o.pattern="{compiler.path}{compiler.asm.cmd}" {compiler.asm.flags} -mcpu={build.mcu} -c "{source_file}" -o "{object_file}"
 
-recipe.c.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.c.flags} -mcpu={build.mcu} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DF_PLL_CLOCK_SOURCE={build.f_pll_clock_source} -DF_PLL_MULT={build.f_pll_mult} -DF_PLL_OUTPUT_RANGE={build.f_pll_output_range} -DF_HEXT_DIV={build.f_hext_div} -DF_HSI_DIV={build.f_hsi_div} {build.usb_flags} {build.extra_flags} {compiler.FrameLib.c.flags} {includes} -c "{source_file}" -o "{object_file}"
+recipe.c.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.c.flags} -mcpu={build.mcu} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DF_PLL_CLOCK_SOURCE={build.f_pll_clock_source} -DF_PLL_MULT={build.f_pll_mult} -DF_PLL_OUTPUT_RANGE={build.f_pll_output_range} -DF_HEXT_DIV={build.f_hext_div} -DF_HSI_DIV={build.f_hsi_div} {build.clock_flags} {build.usb_flags} {build.extra_flags} {compiler.FrameLib.c.flags} {includes} -c "{source_file}" -o "{object_file}"
 
-recipe.cpp.o.pattern="{compiler.path}{compiler.cpp.cmd}" {compiler.cpp.flags} -mcpu={build.mcu} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DF_PLL_CLOCK_SOURCE={build.f_pll_clock_source} -DF_PLL_MULT={build.f_pll_mult} -DF_PLL_OUTPUT_RANGE={build.f_pll_output_range} -DF_HEXT_DIV={build.f_hext_div} -DF_HSI_DIV={build.f_hsi_div} {build.usb_flags} {build.extra_flags} {compiler.FrameLib.c.flags} {includes} -c "{source_file}" -o "{object_file}"
+recipe.cpp.o.pattern="{compiler.path}{compiler.cpp.cmd}" {compiler.cpp.flags} -mcpu={build.mcu} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DF_PLL_CLOCK_SOURCE={build.f_pll_clock_source} -DF_PLL_MULT={build.f_pll_mult} -DF_PLL_OUTPUT_RANGE={build.f_pll_output_range} -DF_HEXT_DIV={build.f_hext_div} -DF_HSI_DIV={build.f_hsi_div} {build.clock_flags} {build.usb_flags} {build.extra_flags} {compiler.FrameLib.c.flags} {includes} -c "{source_file}" -o "{object_file}"
 
 recipe.ar.pattern="{compiler.path}{compiler.ar.cmd}" {compiler.ar.flags} "{archive_file_path}" "{object_file}"
 
@@ -95,6 +104,21 @@ tools.AT32DFU.upload.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name
 tools.AT32DFU.program.params.verbose=
 tools.AT32DFU.program.params.quiet=
 tools.AT32DFU.program.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.bin"
+
+
+#
+# pyOCD for the AT32F405 board (T007). Same idea as AT32PyOCD; tools/pyocd_upload_f405.sh
+# needs Artery's AT32F402_405 pack (README, "AT32F405 board") and finds the target in it.
+#
+tools.AT32PyOCD405.path={runtime.platform.path}/tools
+tools.AT32PyOCD405.cmd=pyocd_upload_f405.sh
+
+tools.AT32PyOCD405.upload.params.verbose=
+tools.AT32PyOCD405.upload.params.quiet=
+tools.AT32PyOCD405.upload.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.hex"
+tools.AT32PyOCD405.program.params.verbose=
+tools.AT32PyOCD405.program.params.quiet=
+tools.AT32PyOCD405.program.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_name}.hex"
 
 
 tools.Artery_ISP_Console.cmd=DFU_download.sh

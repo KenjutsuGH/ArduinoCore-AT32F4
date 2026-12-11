@@ -1,3 +1,4 @@
+#ifndef AT32F402_405_SERIES /* T007: AT32F403A only; not built for the F405 board yet */
 /**
   **************************************************************************
   * @file     cdc_desc.c
@@ -443,3 +444,4 @@ static usbd_desc_t *get_device_config_string(void)
 /**
   * @}
   */
+#endif /* AT32F402_405_SERIES */

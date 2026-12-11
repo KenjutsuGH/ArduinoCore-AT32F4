@@ -83,3 +83,50 @@ WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink=Artery OpenOCD ST-Link
 WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.protocol=stlink
 WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.tool=ArteryOpenOCD
 WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.maximum_size=1048576
+
+##############################################################
+# T007: WeAct AT32F405 48-pin core board (AT32F405CCT7: 216 MHz, 12 MHz crystal,
+# 256 KB flash, 96 KB RAM used of 102 KB). First stage, compile-only: clock, millis/micros/
+# delay, digital I/O, Serial (USART1 PA9/PA10) and Serial2 (USART2 PA2/PA3). See the README,
+# "AT32F405 board", for what is not there yet.
+AT32F405CoreBoard.name=AT32F405CCT7 CoreBoard (WeAct)
+AT32F405CoreBoard.build.mcu=cortex-m4
+AT32F405CoreBoard.build.board=AT32F405CCxx
+AT32F405CoreBoard.build.core=arduino
+AT32F405CoreBoard.build.variant=AT32F405CCT7
+AT32F405CoreBoard.build.variant_system_lib=FrameLib.a
+AT32F405CoreBoard.build.ldscript=linker_scripts/AT32F405xC_FLASH.ld
+# AT32F402_405_SERIES selects the F402/405 code in cores/arduino (the F403A board does not set it)
+AT32F405CoreBoard.build.extra_flags=-DAT32F405CCT7 -DAT32F402_405_SERIES
+# Artery's AT32F402/405 library (system/AT32F402_405) in place of the F403A one in platform.txt
+AT32F405CoreBoard.compiler.FrameLib.c.flags="-I{build.system.path}/AT32F402_405/Drivers/CMSIS/Include" "-I{build.system.path}/AT32F402_405/Drivers/Firmware/inc"
+
+# CPU speed: 12 MHz crystal, PLL pre-divider 1, sclk = 12 MHz x NS / FP, USB clock
+# 12 MHz x NS / FU = 48 MHz at every speed. VCO 12 x NS stays in 500..1000 MHz (RM 4.1.1).
+# Flash wait states and LDO voltage follow F_CPU (cores/arduino/libcore/at32f402_405_clock.c).
+AT32F405CoreBoard.menu.cpu_speed.216mhz=216 MHz
+AT32F405CoreBoard.menu.cpu_speed.216mhz.build.f_cpu=216000000L
+AT32F405CoreBoard.menu.cpu_speed.216mhz.build.clock_flags=-DAT32_PLL_NS=72 -DAT32_PLL_FP=4 -DAT32_PLL_FU=18
+AT32F405CoreBoard.menu.cpu_speed.192mhz=192 MHz
+AT32F405CoreBoard.menu.cpu_speed.192mhz.build.f_cpu=192000000L
+AT32F405CoreBoard.menu.cpu_speed.192mhz.build.clock_flags=-DAT32_PLL_NS=64 -DAT32_PLL_FP=4 -DAT32_PLL_FU=16
+AT32F405CoreBoard.menu.cpu_speed.144mhz=144 MHz
+AT32F405CoreBoard.menu.cpu_speed.144mhz.build.f_cpu=144000000L
+AT32F405CoreBoard.menu.cpu_speed.144mhz.build.clock_flags=-DAT32_PLL_NS=48 -DAT32_PLL_FP=4 -DAT32_PLL_FU=12
+AT32F405CoreBoard.menu.cpu_speed.120mhz=120 MHz
+AT32F405CoreBoard.menu.cpu_speed.120mhz.build.f_cpu=120000000L
+AT32F405CoreBoard.menu.cpu_speed.120mhz.build.clock_flags=-DAT32_PLL_NS=80 -DAT32_PLL_FP=8 -DAT32_PLL_FU=20
+AT32F405CoreBoard.menu.cpu_speed.108mhz=108 MHz
+AT32F405CoreBoard.menu.cpu_speed.108mhz.build.f_cpu=108000000L
+AT32F405CoreBoard.menu.cpu_speed.108mhz.build.clock_flags=-DAT32_PLL_NS=72 -DAT32_PLL_FP=8 -DAT32_PLL_FU=18
+AT32F405CoreBoard.menu.cpu_speed.72mhz=72 MHz
+AT32F405CoreBoard.menu.cpu_speed.72mhz.build.f_cpu=72000000L
+AT32F405CoreBoard.menu.cpu_speed.72mhz.build.clock_flags=-DAT32_PLL_NS=72 -DAT32_PLL_FP=12 -DAT32_PLL_FU=18
+
+# Upload: pyOCD over SWD only for now. It needs Artery's AT32F402_405 pack (README); no DFU
+# method yet because no Artery document here gives the F405 bootloader's USB ID.
+AT32F405CoreBoard.menu.upload_method.AT32pyOCD=AT32 pyOCD (ST-Link/DAPLink)
+AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.protocol=pyocd
+AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.tool=AT32PyOCD405
+AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.maximum_size=262144
+AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.maximum_data_size=98304

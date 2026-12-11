@@ -35,6 +35,14 @@ void pinMode(uint8_t pin, PinMode_TypeDef mode)
         return;
     }
 
+#ifdef AT32F402_405_SERIES
+    /* T007: no ADC DMA or PWM on the F405 yet; the pin is left as it is */
+    if(mode == INPUT_ANALOG_DMA || mode == PWM)
+    {
+        return;
+    }
+    else
+#else
     if(mode == INPUT_ANALOG_DMA)
     {
         if(!IS_ADC_PIN(pin))
@@ -50,6 +58,7 @@ void pinMode(uint8_t pin, PinMode_TypeDef mode)
         PWM_Init(pin, PWM_RESOLUTION_DEFAULT, PWM_FREQUENCY_DEFAULT);
     }
     else
+#endif
     {
         GPIOx_Init(
             PIN_MAP[pin].GPIOx,
@@ -91,6 +100,7 @@ uint8_t digitalRead(uint8_t pin)
     return digitalRead_FAST(pin);
 }
 
+#ifndef AT32F402_405_SERIES /* T007: analog I/O is AT32F403A only for now (Arduino.h) */
 /**
   * @brief  将模拟值(PWM占空比)写入引脚
   * @param  pin: 引脚编号
@@ -136,6 +146,7 @@ uint16_t analogRead_DMA(uint8_t pin)
 
     return ADC_DMA_GetValue(PIN_MAP[pin].ADC_Channel);
 }
+#endif /* AT32F402_405_SERIES */
 
 /**
   * @brief  一次移出一个字节的数据，从最左端或最小(最右边)开始
