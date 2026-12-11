@@ -104,19 +104,18 @@ To add the core to Arduino, follow these steps:
    **AT32 Boards (KenjutsuGH community core)**. (The older "AT32F403ACGU7 Core Board" entry is the
    WeActStudio package, kept for existing installs; see "Moving from the WeActStudio package".)
 
-<img src="images/BoardsManagerAT32.png" alt="Boards Manager" width="70%" height="70%">
+<img src="images/BoardsManagerAT32.png" alt="Boards Manager" width="400">
 
 3. After the installation is complete, select **AT32F403ACGU7 BlackPill (WeAct)** or
-   **AT32F405CCT7 CoreBoard (WeAct)** under **Tools** -> **Board**. (The screenshots below show the
-   older package and board names.)
+   **AT32F405CCT7 CoreBoard (WeAct)** under **Tools** -> **Board**.
 
-<img src="images/BoardSelected.png" alt="Select Board" width="70%" height="70%">
+<img src="images/BoardSelected.png" alt="Select Board" width="602">
 
-## Uploading to the WeActStudio board
+## Uploading a sketch
 
 For the purpose of this demonstration, navigate to **Files** -> **Examples** -> **01.Basics** -> **Blink**. Under the **Tools** menu, the following upload methods are available:
 
-<img src="images/UploadMethods.png" alt="Select Board" width="70%" height="70%">
+<img src="images/UploadMethods.png" alt="Upload methods" width="628">
 
 - The default option, **AT32 pyOCD (ST-Link/DAPLink)**, flashes over SWD with [pyOCD](https://pyocd.io), so it needs an ST-Link or DAPLink adapter. See "AT32 pyOCD" below for the one-time setup.
 - **AT32 dfu-util (DFU bootloader)** flashes through the chip's USB DFU bootloader. See "AT32 dfu-util" below.
@@ -130,7 +129,7 @@ For the purpose of this demonstration, navigate to **Files** -> **Examples** -> 
  
 - The next option is **Artery OpenOCD ST-Link**. Ensure that the ST-Link adapter is correctly connected to the AT32F4 board before proceeding with the upload. Now the upload should proceed as expected:
 
-<img src="images/OpenOCD_STLink.png" alt="Artery OpenOCD DAPLink" width="70%" height="70%"> 
+<img src="images/OpenOCD_STLink.png" alt="Artery OpenOCD ST-Link" width="70%" height="70%"> 
 
 
 ### AT32 pyOCD (ST-Link/DAPLink)
@@ -168,6 +167,8 @@ Enter DFU mode before uploading (AT32F403A BlackPill; for the AT32F405 board, wh
 recovers and the download continues. Only the flash at 0x08000000 is written, never the option bytes.
 
 ## CPU speed menu
+
+<img src="images/CpuSpeed.png" alt="CPU speed menu" width="494">
 
 **Tools** -> **CPU speed** picks the clock: **240 MHz** (default), 216, 192, 144, 120 or 72 MHz.
 It replaces the three PLL menus (`pll_clock_source`, `pll_mult`, `pll_output_range`), which
