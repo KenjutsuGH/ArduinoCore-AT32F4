@@ -202,6 +202,145 @@
           ]
         }
       ]
+    },
+    {
+      "name": "KenjutsuGH",
+      "maintainer": "KenjutsuGH",
+      "email": "",
+      "websiteURL": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/",
+      "help": {
+        "online": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/"
+      },
+      "platforms": [
+        {
+          "name": "AT32 Boards (KenjutsuGH community core)",
+          "architecture": "at32",
+          "version": "0.2.0",
+          "category": "Contributed",
+          "url": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/releases/download/v0.2.0/ArduinoCore-AT32F4-0.2.0.zip",
+          "archiveFileName": "ArduinoCore-AT32F4-0.2.0.zip",
+          "checksum": "SHA-256:3cff25db7a89432d83ced0d0879252e5d0577e117379e1557f5e74c8da14a634",
+          "size": "1026367",
+          "help": {
+            "online": "https://github.com/KenjutsuGH/ArduinoCore-AT32F4/"
+          },
+          "boards": [
+            {
+              "name": "AT32F403ACGU7 BlackPill (WeAct)"
+            },
+            {
+              "name": "AT32F405CCT7 CoreBoard (WeAct)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "KenjutsuGH",
+              "name": "xpack-arm-none-eabi-gcc",
+              "version": "13.2.1-1.1"
+            },
+            {
+              "packager": "KenjutsuGH",
+              "name": "Artery_ISP_Console",
+              "version": "0.0.1"
+            },
+            {
+              "packager": "KenjutsuGH",
+              "name": "ArteryOpenOCD",
+              "version": "0.1100.220911"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "xpack-arm-none-eabi-gcc",
+          "version": "13.2.1-1.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-win32-x64.zip",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-win32-x64.zip",
+              "checksum": "SHA-256:56b18ccb0a50f536332ec5de57799342ff0cd005ca2c54288c74759b51929e4f",
+              "size": "306340878"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-linux-x64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-linux-x64.tar.gz",
+              "checksum": "SHA-256:1252a8cafe9237de27a765376697230368eec21db44dc3f1edeb8d838dabd530",
+              "size": "268158135"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-arm64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-arm64.tar.gz",
+              "checksum": "SHA-256:d4ce0de062420daab140161086ba017642365977e148d20f55a8807b1eacd703",
+              "size": "258277148"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-x64.tar.gz",
+              "archiveFileName": "xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-x64.tar.gz",
+              "checksum": "SHA-256:1ecc0fd6c31020aff702204f51459b4b00ff0d12b9cd95e832399881d819aa57",
+              "size": "262217286"
+            }
+          ]
+        },
+        {
+          "name": "Artery_ISP_Console",
+          "version": "0.0.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/WeActStudio/ArduinoCore-AT32F4/releases/download/0.0.1/Artery_ISP_Console_Win_V3.0.01.zip",
+              "archiveFileName": "Artery_ISP_Console_Win_V3.0.01.zip",
+              "size": "3890476",
+              "checksum": "SHA-256:785979348d5c6b9451650d2ba22233825f362d46adfdfb1e4794e3866b4d034f"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/WeActStudio/ArduinoCore-AT32F4/releases/download/0.0.1/Artery_ISP_Console_Linux_V3.0.01.tar.bz2",
+              "archiveFileName": "Artery_ISP_Console_Linux_V3.0.01.tar.bz2",
+              "size": "14810873",
+              "checksum": "SHA-256:f84a0a2156a6b4bb8e8ccbc6d9b297517a526dfc857c4789176a906c91c26f77"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://raw.githubusercontent.com/KenjutsuGH/ArteryOpenOCD_Arduino_Tools/main/Artery_ISP_Console_MacOS_Unavail.tar.bz2",
+              "archiveFileName": "Artery_ISP_Console_MacOS_Unavail.tar.bz2",
+              "size": "405",
+              "checksum": "SHA-256:2ae034f289c35972824534e2707ed614c213521405df4d149f0834325c6758db"
+            }
+          ]
+        },
+        {
+          "name": "ArteryOpenOCD",
+          "version": "0.1100.220911",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://raw.githubusercontent.com/KenjutsuGH/ArteryOpenOCD_Arduino_Tools/main/tool-openocd-at32-0.1100.220911.tar.gz",
+              "archiveFileName": "tool-openocd-at32-0.1100.220911.tar.gz",
+              "size": "5816791",
+              "checksum": "SHA-256:21ab0c36b9b43412a91ff972dde63c1cd7faf5d80ef81d0d2c7384256fa4ad17"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://raw.githubusercontent.com/KenjutsuGH/ArteryOpenOCD_Arduino_Tools/main/tool-openocd-at32-0.1100.220911.tar.gz",
+              "archiveFileName": "tool-openocd-at32-0.1100.220911.tar.gz",
+              "size": "5816791",
+              "checksum": "SHA-256:21ab0c36b9b43412a91ff972dde63c1cd7faf5d80ef81d0d2c7384256fa4ad17"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://raw.githubusercontent.com/KenjutsuGH/ArteryOpenOCD_Arduino_Tools/main/tool-openocd-at32-0.1100.220911.tar.gz",
+              "archiveFileName": "tool-openocd-at32-0.1100.220911.tar.gz",
+              "size": "5816791",
+              "checksum": "SHA-256:21ab0c36b9b43412a91ff972dde63c1cd7faf5d80ef81d0d2c7384256fa4ad17"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
