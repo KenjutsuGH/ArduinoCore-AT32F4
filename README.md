@@ -16,16 +16,31 @@ the Build check above. Licences: see `LICENSE` (LGPL-2.1) and `NOTICE` (what eac
 
 ### Moving from the WeActStudio package
 
-Releases up to 0.1.0 install from the Boards Manager as **WeActStudio** (`WeActStudio:at32f403a:...`).
-**Next release:** the core will install as **KenjutsuGH** (`KenjutsuGH:at32:...`) from the same
-Boards Manager URL. To move:
+Releases up to 0.1.0 install from the Boards Manager as **WeActStudio** (`WeActStudio:at32f403a:...`,
+listed as "AT32F403ACGU7 Core Board"). **From 0.2.0** the core installs as **KenjutsuGH**
+(`KenjutsuGH:at32:...`, listed as "AT32 Boards (KenjutsuGH community core)") from the same Boards
+Manager URL. The old package stays in the index, so existing installs keep working, but it gets no
+new releases. To move:
 
-1. Install the new **KenjutsuGH** platform in **Tools** -> **Boards Manager**.
-2. Remove the old **WeActStudio** platform there, so the IDE does not list both.
+1. Install the new **KenjutsuGH** platform in **Tools** -> **Boards Manager** (search for **AT32**).
+2. Remove the old **WeActStudio** platform there, so the IDE does not list the BlackPill twice.
 3. Reselect your board (**Tools** -> **Board**), and change `-b` in any `arduino-cli` command or
    script, because the board ID has changed. Sketches need no change.
 
-Until that release, the Boards Manager still installs the WeActStudio package.
+## What's new in 0.2.0
+
+- **New package**: installs as **KenjutsuGH:at32** ("AT32 Boards (KenjutsuGH community core)"), with
+  its own toolchain entries. See "Moving from the WeActStudio package".
+- **Board names**: the BlackPill is now listed as **AT32F403ACGU7 BlackPill (WeAct)** (it was
+  "AT32F403ACGU7 BlackPill Boards"). Its board ID stays `WeActStudioAT32F4`, so the build is unchanged.
+- **AT32F405 CoreBoard (preview)**: a second board, **AT32F405CCT7 CoreBoard (WeAct)**. It compiles,
+  but has **not been tested on hardware** yet. See "AT32F405 board" for what works and what does not.
+- **No linker warnings**: the two gcc 13.2.1 linker warnings of 0.1.0 are gone (the `_link` stub warning
+  and the "LOAD segment with RWX permissions" warning). Images are 68 bytes smaller; behaviour is
+  unchanged (checked on hardware).
+- **AT32F405 upload methods**: pyOCD and dfu-util (DFU bootloader, KEY button as BOOT0). See
+  "AT32F405 board".
+- **Licences**: `LICENSE` (LGPL-2.1) and `NOTICE` list what each part of the core is under.
 
 ## What's new in 0.1.0
 
@@ -85,11 +100,15 @@ To add the core to Arduino, follow these steps:
  
 `https://raw.githubusercontent.com/KenjutsuGH/ArduinoCore-AT32F4/main/package_at32_index.json`
 
-2. Proceed to **Tools** -> **Boards Manager** in the Arduino IDE and search for **AT32**.
+2. Proceed to **Tools** -> **Boards Manager** in the Arduino IDE, search for **AT32** and install
+   **AT32 Boards (KenjutsuGH community core)**. (The older "AT32F403ACGU7 Core Board" entry is the
+   WeActStudio package, kept for existing installs; see "Moving from the WeActStudio package".)
 
 <img src="images/BoardsManagerAT32.png" alt="Boards Manager" width="70%" height="70%">
 
-3. After the installation is complete, you'll be able to select the WeActStudio board.
+3. After the installation is complete, select **AT32F403ACGU7 BlackPill (WeAct)** or
+   **AT32F405CCT7 CoreBoard (WeAct)** under **Tools** -> **Board**. (The screenshots below show the
+   older package and board names.)
 
 <img src="images/BoardSelected.png" alt="Select Board" width="70%" height="70%">
 
@@ -192,7 +211,7 @@ loop and blinks PC13.
 With CDC, no USB-serial adapter is needed. The board appears as a USB serial port
 (`/dev/cu.usbmodem<serial>1` on a Mac, no driver needed) named "AT32F403A BlackPill", with
 Artery's virtual COM port IDs (VID `2E3C`, PID `5740`). Pick that port in the Serial Monitor.
-The IDE and `arduino-cli board list` recognise these IDs and name the port "AT32F403ACGU7 BlackPill Boards".
+The IDE and `arduino-cli board list` recognise these IDs and name the port "AT32F403ACGU7 BlackPill (WeAct)".
 `Serial2` to `Serial8` are unchanged.
 
 How `Serial` behaves over USB:
@@ -227,10 +246,13 @@ starts.
 
 ## AT32F405 board
 
-**Work in progress, not tested on hardware yet.** The board **AT32F405CCT7 CoreBoard (WeAct)** is the
-WeAct AT32F405 48-pin core board: AT32F405CCT7, 216 MHz, 12 MHz crystal, 256 KB flash, 96 KB of
-its 102 KB RAM used (the 96 KB that stays when SRAM parity check is on). This first stage compiles;
-what it can do so far:
+**Preview in 0.2.0: it compiles, but nothing has been tested on hardware yet** (the board had not
+arrived when 0.2.0 was released). Expect fixes in a later release. The board
+**AT32F405CCT7 CoreBoard (WeAct)** is the WeAct AT32F405 48-pin core board: AT32F405CCT7, 216 MHz,
+12 MHz crystal, 256 KB flash, 96 KB of its 102 KB RAM used (the 96 KB that stays when SRAM parity
+check is on). In the table, "yes" means it is written and compiles; none of it has run on a board.
+Untested so far: the clock setup at every speed, the pins, `Serial` and `Serial2`, `Wire`, and both
+upload methods. What it can do so far:
 
 | Feature | AT32F405 board |
 | --- | --- |

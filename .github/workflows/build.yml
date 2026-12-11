@@ -2,8 +2,9 @@ name: Build
 
 # Compiles example sketches for both boards from this checkout, as KenjutsuGH:at32.
 # The toolchain (xpack-arm-none-eabi-gcc 13.2.1-1.1) comes from the published
-# WeActStudio package, the same way a Boards Manager install gets it; the core
-# itself is this checkout, linked in as the sketchbook's hardware/KenjutsuGH/at32.
+# KenjutsuGH:at32 package, the same way a Boards Manager install gets it; the core
+# itself is this checkout, linked in as the sketchbook's hardware/KenjutsuGH/at32,
+# which takes precedence over the installed copy of the same platform.
 
 on:
   push:
@@ -27,7 +28,7 @@ jobs:
       - name: Install the toolchain from the Boards Manager index
         run: |
           arduino-cli core update-index --additional-urls "$INDEX_URL"
-          arduino-cli core install WeActStudio:at32f403a --additional-urls "$INDEX_URL"
+          arduino-cli core install KenjutsuGH:at32 --additional-urls "$INDEX_URL"
 
       - name: Link this checkout as hardware/KenjutsuGH/at32
         run: |

@@ -3,7 +3,7 @@ menu.upload_method=Upload method
 menu.cpu_speed=CPU speed
 menu.usb=USB
 
-WeActStudioAT32F4.name=AT32F403ACGU7 BlackPill Boards
+WeActStudioAT32F4.name=AT32F403ACGU7 BlackPill (WeAct)
 # Port recognition: the USB CDC port (VID 2E3C, PID 5740) is named after this board.
 # Legacy keys (older IDE and arduino-cli) and the pluggable-discovery keys (current).
 WeActStudioAT32F4.vid.0=0x2E3C
