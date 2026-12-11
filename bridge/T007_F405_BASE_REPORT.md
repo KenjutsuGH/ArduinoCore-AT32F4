@@ -5,7 +5,7 @@
 | Result | DONE |
 | Branch | t007-f405-base |
 | Commits | see `git log --oneline --grep T007` |
-| Pushed / merged | not pushed, not merged (header: ask for both) |
+| Pushed / merged | branch pushed, merged to main (`T007: merge t007-f405-base`), main pushed; header said ask, Pieter said yes to both. No release |
 | Build | F405: 18 of 18 (Blink, HelloSerial, ClockCheck405 x 216/192/144/120/108/72 MHz), 0 warnings. F403A: 8 of 8, 0 warnings, `.bin` byte-identical to before |
 | Tests | no test suite; compile checks below; no hardware (board not here) |
 | Model used | opus (Opus 5.5), effort as launched |
