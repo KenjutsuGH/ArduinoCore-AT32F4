@@ -1,0 +1,67 @@
+name: Build
+
+# Compiles example sketches for both boards from this checkout, as KenjutsuGH:at32.
+# The toolchain (xpack-arm-none-eabi-gcc 13.2.1-1.1) comes from the published
+# WeActStudio package, the same way a Boards Manager install gets it; the core
+# itself is this checkout, linked in as the sketchbook's hardware/KenjutsuGH/at32.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    env:
+      INDEX_URL: https://raw.githubusercontent.com/KenjutsuGH/ArduinoCore-AT32F4/main/package_at32_index.json
+      EXAMPLES: libraries/Generic_Examples/examples/01.Basics
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install the toolchain from the Boards Manager index
+        run: |
+          arduino-cli core update-index --additional-urls "$INDEX_URL"
+          arduino-cli core install WeActStudio:at32f403a --additional-urls "$INDEX_URL"
+
+      - name: Link this checkout as hardware/KenjutsuGH/at32
+        run: |
+          user_dir="$(arduino-cli config get directories.user)"
+          mkdir -p "$user_dir/hardware/KenjutsuGH"
+          ln -s "$GITHUB_WORKSPACE" "$user_dir/hardware/KenjutsuGH/at32"
+          arduino-cli board listall | grep 'KenjutsuGH:at32:'
+
+      - name: Compile
+        run: |
+          fail=0
+          build() {
+            name="$1"; fqbn="$2"; sketch="$3"
+            echo "::group::$name ($fqbn)"
+            if ! arduino-cli compile --clean -b "$fqbn" "$EXAMPLES/$sketch" > "$RUNNER_TEMP/build.log" 2>&1; then
+              cat "$RUNNER_TEMP/build.log"
+              echo "::error::$name: compile failed"
+              fail=1
+            else
+              cat "$RUNNER_TEMP/build.log"
+              # Any warning outside the sketch itself (core, variant, library, linker) fails the job.
+              # gcc reports sketch warnings against the sketch's own folder, so drop only those.
+              if grep 'warning:' "$RUNNER_TEMP/build.log" | grep -v -F "$EXAMPLES/$sketch/" > "$RUNNER_TEMP/warnings.log"; then
+                echo "::error::$name: $(wc -l < "$RUNNER_TEMP/warnings.log") warning(s) outside the sketch"
+                cat "$RUNNER_TEMP/warnings.log"
+                fail=1
+              fi
+            fi
+            echo "::endgroup::"
+          }
+          build "F403A Blink 240 MHz"      "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz"  Blink
+          build "F403A ClockCheck 240 MHz" "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz"  ClockCheck
+          build "F403A Blink 72 MHz"       "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=72mhz"   Blink
+          build "F403A ClockCheck 72 MHz"  "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=72mhz"   ClockCheck
+          build "F405 Blink 216 MHz"       "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz"  Blink
+          build "F405 ClockCheck405 216 MHz" "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz" ClockCheck405
+          exit $fail

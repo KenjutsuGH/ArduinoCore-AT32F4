@@ -1,9 +1,31 @@
 # ArduinoCore-AT32F4
+
+[![Build](https://github.com/KenjutsuGH/ArduinoCore-AT32F4/actions/workflows/build.yml/badge.svg)](https://github.com/KenjutsuGH/ArduinoCore-AT32F4/actions/workflows/build.yml)
+
 ## Introduction
 
-This repository is a fork of the original work by [WeActStudio](https://github.com/WeActStudio/ArduinoCore-AT32F4).
+A maintained community Arduino core for two WeAct Studio boards: the **AT32F403A BlackPill**
+(AT32F403ACGU7) and the **AT32F405 CoreBoard** (AT32F405CCT7). It is based on WeAct Studio's
+original core ([WeActStudio/ArduinoCore-AT32F4](https://github.com/WeActStudio/ArduinoCore-AT32F4))
+and is maintained by KenjutsuGH. It is not an official WeAct Studio or Artery release.
 
-The purpose of this fork is to extend support for compiling and uploading Arduino code to WeAct AT32F4-based boards. It's important to note that this fork does not aim to introduce improvements or fixes to the original work by WeActStudio.
+Its packager name is **KenjutsuGH** and its architecture **at32**, so board IDs (FQBNs) read
+`KenjutsuGH:at32:<board>`, for example `KenjutsuGH:at32:WeActStudioAT32F4` for the BlackPill and
+`KenjutsuGH:at32:AT32F405CoreBoard` for the F405 board. Every push is compiled for both boards by
+the Build check above. Licences: see `LICENSE` (LGPL-2.1) and `NOTICE` (what each part is under).
+
+### Moving from the WeActStudio package
+
+Releases up to 0.1.0 install from the Boards Manager as **WeActStudio** (`WeActStudio:at32f403a:...`).
+**Next release:** the core will install as **KenjutsuGH** (`KenjutsuGH:at32:...`) from the same
+Boards Manager URL. To move:
+
+1. Install the new **KenjutsuGH** platform in **Tools** -> **Boards Manager**.
+2. Remove the old **WeActStudio** platform there, so the IDE does not list both.
+3. Reselect your board (**Tools** -> **Board**), and change `-b` in any `arduino-cli` command or
+   script, because the board ID has changed. Sketches need no change.
+
+Until that release, the Boards Manager still installs the WeActStudio package.
 
 ## What's new in 0.1.0
 
@@ -105,7 +127,7 @@ Set `AT32_PYOCD_HOME` to use another folder than the default.
 
 Wiring (ST-Link or DAPLink to the board's SWD pins): SWDIO, SWCLK and GND. Connect the adapter's 3V3
 **only when the board's USB-C is unplugged**; with USB plugged in, leave 3V3 off so two supplies do not meet.
-No serial port is selected or needed. `arduino-cli upload -b WeActStudio:at32f403a:WeActStudioAT32F4:upload_method=AT32pyOCD ...`
+No serial port is selected or needed. `arduino-cli upload -b KenjutsuGH:at32:WeActStudioAT32F4:upload_method=AT32pyOCD ...`
 works too (tested with arduino-cli 1.6.0).
 
 ### AT32 dfu-util (DFU bootloader)
@@ -268,8 +290,8 @@ To work on this core from a clone, link the clone into the sketchbook instead of
 through the Boards Manager:
 
 ```bash
-mkdir -p ~/Documents/Arduino/hardware/WeActStudio
-ln -s "$PWD" ~/Documents/Arduino/hardware/WeActStudio/at32f403a
+mkdir -p ~/Documents/Arduino/hardware/KenjutsuGH
+ln -s "$PWD" ~/Documents/Arduino/hardware/KenjutsuGH/at32
 ```
 
 Run it from the clone's root folder. The sketchbook folder is `directories.user` in
@@ -281,15 +303,18 @@ Compile from the command line with the speed and USB setting in the board name (
 `usb=none`):
 
 ```bash
-arduino-cli compile -b WeActStudio:at32f403a:WeActStudioAT32F4:cpu_speed=240mhz,usb=CDC libraries/Generic_Examples/examples/01.Basics/ClockCheck
+arduino-cli compile -b KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz,usb=CDC libraries/Generic_Examples/examples/01.Basics/ClockCheck
 ```
 
 To undo the development install, remove the link (this removes the link only, not the clone):
 
 ```bash
-rm ~/Documents/Arduino/hardware/WeActStudio/at32f403a
-rmdir ~/Documents/Arduino/hardware/WeActStudio
+rm ~/Documents/Arduino/hardware/KenjutsuGH/at32
+rmdir ~/Documents/Arduino/hardware/KenjutsuGH
 ```
+
+A development install made before the rename sits at `hardware/WeActStudio/at32f403a`; remove that
+link the same way, or the IDE lists the boards twice.
 
 ## Disclaimer
 

@@ -1,0 +1,91 @@
+ArduinoCore-AT32F4 (KenjutsuGH community core)
+================================================
+
+This core is put together from several parts, each under its own licence. The
+licence header in each file is the authority for that file; this notice only
+summarises them. No file header has been changed.
+
+
+1. Arduino core files (LGPL-2.1)
+--------------------------------
+
+Files in cores/arduino taken from the Arduino core, for example Print.cpp,
+Stream.cpp, WString.cpp, IPAddress.cpp, Client.h, Server.h, itoa.c, dtostrf.c,
+WMath.cpp and SoftwareSerial.cpp, are under the GNU Lesser General Public
+License, version 2.1 or (at your option) any later version. The full text is
+in LICENSE.
+
+Copyright as stated in their headers, among them:
+  Copyright (c) 2004-2010 Hernando Barragan
+  Copyright (c) 2006-2010 David A. Mellis
+  Copyright (c) 2011 Adrian McEwen
+  Copyright (c) 2011, 2013 Arduino
+  Copyright 2011, Paul Stoffregen
+
+
+2. MIT-licensed core files
+--------------------------
+
+Some files in cores/arduino carry the MIT licence in their headers:
+  - Arduino.h, HardwareSerial, SPI, Tone and most of cores/arduino/libcore:
+    Copyright (c) 2017 - 2022 _VIFEXTech
+  - Wire, WireBase and main.cpp: Copyright (c) 2010 LeafLabs LLC.
+  - Udp.h: Copyright (c) 2008 Bjoern Hartmann
+The licence text is in each file's header.
+
+
+3. Artery BSP and firmware library (Artery licence)
+---------------------------------------------------
+
+Artery Technology's firmware library and support files: everything under
+system/ except the CMSIS headers (section 4), the USB stack in
+cores/arduino/usb, the clock files at32f403a_407_clock.* and
+at32f402_405_clock.* in cores/arduino/libcore, and the start-up, system,
+configuration and linker files in variants/. Their headers say:
+
+  The software Board Support Package (BSP) that is made available to
+  download from Artery official website is the copyrighted work of Artery.
+  Artery authorizes customers to use, copy, and distribute the BSP
+  software and its related documentation for the purpose of design and
+  development in conjunction with Artery microcontrollers. Use of the
+  software is governed by this copyright notice and the following disclaimer.
+
+  THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
+  GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
+  TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
+  STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
+  INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+
+These files may be used only with Artery microcontrollers. Files changed in
+this core keep Artery's header and mark the change (for example "T003").
+The FrameLib.a archives in variants/ are built from this library.
+
+
+4. Arm CMSIS headers (Apache-2.0)
+---------------------------------
+
+system/Drivers/CMSIS/Include and system/AT32F402_405/Drivers/CMSIS/Include:
+Copyright (c) 2009-2020 Arm Limited, SPDX-License-Identifier: Apache-2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+
+5. WeAct Studio's original core
+-------------------------------
+
+This core is a fork of WeAct Studio's ArduinoCore-AT32F4:
+https://github.com/WeActStudio/ArduinoCore-AT32F4
+
+The original repository states no licence. Its work (board definitions,
+build setup, variants and core glue) is used here with credit to WeAct Studio
+and its contributors.
+
+
+6. Changes since the fork (LGPL-2.1)
+------------------------------------
+
+Changes made in this fork, from 2024 on, are
+Copyright (c) 2024-2026 Pieter Kruger (KenjutsuGH)
+and are licensed under the GNU Lesser General Public License, version 2.1
+(LICENSE), except where a change sits in a file under another licence above,
+in which case that file's licence applies to it.
