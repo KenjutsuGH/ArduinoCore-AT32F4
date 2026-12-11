@@ -15,4 +15,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T009 | COMMUNITY_SETUP | REVIEWED | 2026-12-11 | Accepted. KenjutsuGH:at32, LICENSE + NOTICE, CI green; release with new index entry next |
 | T010 | RELEASE_020 | REVIEWED | 2026-12-11 | Accepted. v0.2.0 live as KenjutsuGH:at32; pyOCD upload from the package OK; CI green |
 | T011 | DEV_NOTES | REVIEWED | 2026-12-11 | Accepted. Dev-link note; CI on branches/PRs, index from checkout; green |
-| T012 | README_IMAGES | IN PROGRESS | 2026-12-11 | New IDE 2 screenshots (cleaned by Chat), CpuSpeed image, checkout action bump |
+| T012 | README_IMAGES | DONE | 2026-12-11 | IDE 2 screenshots + CpuSpeed in README; checkout@v7; CI green on branch and main, 0 annotations |

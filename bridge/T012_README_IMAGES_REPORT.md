@@ -2,11 +2,11 @@
 
 | Field | Value |
 | --- | --- |
-| Result | DONE (pending push and CI; see "Pushed / merged") |
+| Result | DONE |
 | Branch | t012-readme-images |
 | Commits | see `git log --oneline --grep T012` |
-| Pushed / merged | not yet (header says ask for both) |
-| Build | no code change; workflow YAML parses (python3 yaml.safe_load) |
+| Pushed / merged | pushed and merged to main (Pieter said yes to both) |
+| Build | no code change; YAML parses; CI green on branch (run 48794644568) and main (run 48794823268), 0 annotations on each |
 | Tests | README image check: 7 of 7 named files exist, 0 unused files in `images/` |
 | Model used | sonnet (Sonnet 5.5), default effort |
 | Installs | none |
@@ -22,13 +22,14 @@
 - No links pointed to the old heading anchor, so nothing else needed changing.
 
 ## Failed commands
-None
+- `gh run list -b main -c f5dcb48c ...` in the CI wait loop: empty run id, then `HTTP 404` from `gh run watch`.
+  Cause: `-c` was given a mistyped short SHA (extra `c`). Fix: `gh run list -b main -L 2` found the run; the check-runs query on the commit already showed success.
 
 ## Questions for Chat
 None
 
 ## For Pieter to check by hand
-- The README on GitHub after the push: do the images render at a good size?
+- The README on GitHub: all 7 `<img>` tags are in the rendered HTML with the intended widths, and every image URL returns 200 `image/png`. Not viewed visually: please glance at the page and check the sizes look right.
 
 ## Suggested next task
 None
