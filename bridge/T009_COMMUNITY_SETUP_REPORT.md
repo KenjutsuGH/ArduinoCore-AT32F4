@@ -5,7 +5,7 @@
 | Result | DONE |
 | Branch | t009-community-setup |
 | Commits | see `git log --oneline --grep T009` |
-| Pushed / merged | see "Push and CI" below |
+| Pushed / merged | pushed and merged to main (header said ask; Pieter said yes); CI green |
 | Build | 6 of 6 builds compile as `KenjutsuGH:at32:...`, 0 warnings, 0 errors |
 | Tests | 6 builds passed, 0 failed; 6 of 6 `.bin` byte-identical to the pre-task builds |
 | Model used | sonnet (Sonnet 5.5); effort as launched |
@@ -55,4 +55,7 @@ None.
 Release 0.2.0 with a KenjutsuGH package entry (arch at32) in the index; consider adding the Apache-2.0 text for CMSIS.
 
 ## Push and CI
-Filled in after Pieter's answer.
+Pieter said push and merge. Branch pushed, merged into main (`T009: merge t009-community-setup`),
+main pushed. `gh run list --workflow build.yml`: run 48742928550 (branch) success in 33 s,
+run 48742942314 (main) success in 39 s. CI listed both boards as `KenjutsuGH:at32:...`; the six
+"Sketch uses" sizes match the local builds (12068, 14352, 4608, 7860 bytes); no warnings or errors.
