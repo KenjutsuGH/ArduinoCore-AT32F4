@@ -5,3 +5,4 @@ images/ export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 package_at32_index.json export-ignore
+.github/ export-ignore
