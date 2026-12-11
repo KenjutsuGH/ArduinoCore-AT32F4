@@ -14,4 +14,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T008 | F405_DFU | REVIEWED | 2026-12-11 | Accepted. DFU method added; upload.tool.default fix for both F405 methods; hardware check when board arrives |
 | T009 | COMMUNITY_SETUP | REVIEWED | 2026-12-11 | Accepted. KenjutsuGH:at32, LICENSE + NOTICE, CI green; release with new index entry next |
 | T010 | RELEASE_020 | REVIEWED | 2026-12-11 | Accepted. v0.2.0 live as KenjutsuGH:at32; pyOCD upload from the package OK; CI green |
-| T011 | DEV_NOTES | IN PROGRESS | 2026-12-11 | README dev-link note; CI on branches only, index from checkout |
+| T011 | DEV_NOTES | DONE | 2026-12-11 | README dev-link note; CI on branches and PRs only, index from checkout; branch and main runs green, no tag run |
