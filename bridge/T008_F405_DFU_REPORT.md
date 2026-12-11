@@ -5,7 +5,7 @@
 | Result | DONE |
 | Branch | t008-f405-dfu |
 | Commits | see `git log --oneline --grep T008` |
-| Pushed / merged | see the STATUS note (header said ask for both) |
+| Pushed / merged | branch pushed, merged to main (`T008: merge t008-f405-dfu`), main pushed; header said ask, Pieter said yes to both. No release |
 | Build | F405 Blink, default method and AT32DFU: 0 warnings. F403A Blink and ClockCheck at 240 MHz: 0 warnings, `.bin` byte-identical to main |
 | Tests | no test suite; compile, checksum and dry-run checks below; no hardware (board not here) |
 | Model used | sonnet (Sonnet 5.5), default effort |
