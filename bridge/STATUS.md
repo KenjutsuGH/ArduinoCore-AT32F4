@@ -13,4 +13,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T007 | F405_BASE | REVIEWED | 2026-12-11 | Accepted. Compile-only; hardware checks when the board arrives |
 | T008 | F405_DFU | REVIEWED | 2026-12-11 | Accepted. DFU method added; upload.tool.default fix for both F405 methods; hardware check when board arrives |
 | T009 | COMMUNITY_SETUP | REVIEWED | 2026-12-11 | Accepted. KenjutsuGH:at32, LICENSE + NOTICE, CI green; release with new index entry next |
-| T010 | RELEASE_020 | IN PROGRESS | 2026-12-11 | v0.2.0 as KenjutsuGH:at32 package; F405 preview; board rename; CI to new package |
+| T010 | RELEASE_020 | DONE | 2026-12-11 | v0.2.0 released as KenjutsuGH:at32; live install OK; images unchanged; CI on main green (re-run after raw-URL cache) |
