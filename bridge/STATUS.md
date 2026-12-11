@@ -11,4 +11,5 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T005 | RELEASE_010 | REVIEWED | 2026-12-09 | Accepted. v0.1.0 public, installs from the index |
 | T006 | LINKER_WARNINGS | REVIEWED | 2026-12-11 | Accepted. 0 linker warnings; ClockCheck unchanged |
 | T007 | F405_BASE | REVIEWED | 2026-12-11 | Accepted. Compile-only; hardware checks when the board arrives |
-| T008 | F405_DFU | DONE | 2026-12-11 | F405 DFU method added (compile-only); dry-run runs dfu_upload.sh; upload.tool.default added so pyOCD and DFU both run; F403A images byte-identical |
+| T008 | F405_DFU | REVIEWED | 2026-12-11 | Accepted. DFU method added; upload.tool.default fix for both F405 methods; hardware check when board arrives |
+| T009 | COMMUNITY_SETUP | DONE | 2026-12-11 | KenjutsuGH:at32 dev install; 6 builds byte-identical; LICENSE, NOTICE, CI workflow, README |

@@ -1,5 +1,5 @@
 ##==============================================##
-name=WeActStudio AT32F403A Boards
+name=AT32 Boards (KenjutsuGH community core)
 version=0.1.0
 ##==============================================##
 
