@@ -123,10 +123,19 @@ AT32F405CoreBoard.menu.cpu_speed.72mhz=72 MHz
 AT32F405CoreBoard.menu.cpu_speed.72mhz.build.f_cpu=72000000L
 AT32F405CoreBoard.menu.cpu_speed.72mhz.build.clock_flags=-DAT32_PLL_NS=72 -DAT32_PLL_FP=12 -DAT32_PLL_FU=18
 
-# Upload: pyOCD over SWD only for now. It needs Artery's AT32F402_405 pack (README); no DFU
-# method yet because no Artery document here gives the F405 bootloader's USB ID.
+# Upload: pyOCD over SWD (default; needs Artery's AT32F402_405 pack, see README) or dfu-util.
+# DFU: ROM bootloader 2e3c:df11 on the USB-C port (OTGHS1); KEY = BOOT0: hold KEY, tap RESET.
+# upload.tool.default is set by hand: arduino-cli derives it only for the F403A board.
 AT32F405CoreBoard.menu.upload_method.AT32pyOCD=AT32 pyOCD (ST-Link/DAPLink)
 AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.protocol=pyocd
 AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.tool=AT32PyOCD405
+AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.tool.default=AT32PyOCD405
 AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.maximum_size=262144
 AT32F405CoreBoard.menu.upload_method.AT32pyOCD.upload.maximum_data_size=98304
+
+AT32F405CoreBoard.menu.upload_method.AT32DFU=AT32 dfu-util (DFU bootloader)
+AT32F405CoreBoard.menu.upload_method.AT32DFU.upload.protocol=dfu
+AT32F405CoreBoard.menu.upload_method.AT32DFU.upload.tool=AT32DFU
+AT32F405CoreBoard.menu.upload_method.AT32DFU.upload.tool.default=AT32DFU
+AT32F405CoreBoard.menu.upload_method.AT32DFU.upload.maximum_size=262144
+AT32F405CoreBoard.menu.upload_method.AT32DFU.upload.maximum_data_size=98304

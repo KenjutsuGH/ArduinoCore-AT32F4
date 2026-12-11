@@ -114,7 +114,8 @@ works too (tested with arduino-cli 1.6.0).
 leaves DFU mode so the sketch starts. It uses `dfu-util` from your `PATH` (`brew install dfu-util`), or
 the copy in the STM32 boards package (`~/Library/Arduino15/packages/STMicroelectronics/tools/STM32Tools/<version>/macosx/dfu-util`).
 
-Enter DFU mode before uploading:
+Enter DFU mode before uploading (AT32F403A BlackPill; for the AT32F405 board, where BOOT0 is the
+**KEY** button, see "AT32F405 board"):
 
 1. Plug the board's own USB-C port into the computer (data cable; adapter 3V3 unplugged).
 2. Hold **BOOT0**.
@@ -231,14 +232,23 @@ time in `cores/arduino/libcore/at32f402_405_clock.c`). AHB and APB2 run at the C
 half (at most 120 MHz). Flash wait states are one per 32 MHz, and the LDO is raised to 1.3 V above
 192 MHz (reference manual 3.5 and 5.8.1, datasheet table 15).
 
-**Upload**: only **AT32 pyOCD (ST-Link/DAPLink)** for now, through `tools/pyocd_upload_f405.sh`.
-It needs Artery's AT32F402_405 device pack, which nothing here installs: get the Keil5 AT32MCU
-add-on that lists the AT32F402/405 from Artery's own site (www.arterytek.com) and copy
-`ArteryTek.AT32F402_405_DFP.<version>.pack` into
-`~/Library/Application Support/AT32_STM32duino/packs/`. The script takes the newest such pack and
-looks up the AT32F405CCT7 target in it. There is no DFU method yet: the chip has a USB DFU
-bootloader (on OTGHS1 with the 12 MHz crystal, datasheet 2.5), but no Artery document here gives
-its USB vendor and product ID.
+**Upload**: two methods under **Tools** -> **Upload method**.
+
+- **AT32 pyOCD (ST-Link/DAPLink)** (default), through `tools/pyocd_upload_f405.sh`.
+  It needs Artery's AT32F402_405 device pack, which nothing here installs: get the Keil5 AT32MCU
+  add-on that lists the AT32F402/405 from Artery's own site (www.arterytek.com) and copy
+  `ArteryTek.AT32F402_405_DFP.<version>.pack` into
+  `~/Library/Application Support/AT32_STM32duino/packs/`. The script takes the newest such pack and
+  looks up the AT32F405CCT7 target in it.
+- **AT32 dfu-util (DFU bootloader)**, over the board's USB-C port with no debug probe. It uses the
+  same `tools/dfu_upload.sh` as the F403A (see "AT32 dfu-util" above): the F405's ROM bootloader
+  has the same USB ID, `2e3c:df11`, and the flash starts at the same 0x08000000. The USB-C port is
+  wired to the F405's high-speed OTG pins (OTGHS1), which the bootloader serves because the board
+  has a 12 MHz crystal (datasheet table 5). The **KEY** button is wired to **BOOT0**, so to enter
+  DFU mode: plug in the USB-C port, hold **KEY**, tap **RESET**, release **KEY**. `dfu-util -l`
+  should then list `[2e3c:df11]`; if it does not, the upload stops with that message.
+  **Not yet tested on hardware**: the USB ID comes from a public F405 project
+  (github.com/koendv/at32f405-uf2boot) that flashes the chip with the same `dfu-util` command.
 
 **First check on the board**: **File** -> **Examples** -> **01.Basics** -> **ClockCheck405** prints
 the clocks, PLL, LDO and flash settings over `Serial` (USART1, 115200 baud), counts CPU cycles

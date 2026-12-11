@@ -1,12 +1,14 @@
 #!/bin/sh
-# Upload a .bin to the AT32F403A through its USB DFU bootloader (VID:PID 2e3c:df11).
+# Upload a .bin through the Artery ROM USB DFU bootloader (VID:PID 2e3c:df11), flash at 0x08000000.
+# Used by the AT32F403A BlackPill and the AT32F405 core board, which share that ID and address.
 # Called by the "AT32 dfu-util" upload method (platform.txt).
 #
 # Usage: dfu_upload.sh <sketch.bin>
 #
 # dfu-util is taken from PATH first, then from the STM32 boards package
 # (~/Library/Arduino15/packages/STMicroelectronics/tools/STM32Tools/<version>/macosx/dfu-util).
-# Put the board in DFU mode first: hold BOOT0, tap NRST, release BOOT0.
+# Put the board in DFU mode first: hold BOOT0, tap reset, release BOOT0.
+# On the AT32F405 core board the BOOT0 button is labelled KEY.
 
 if [ $# -lt 1 ] || [ ! -f "$1" ]; then
   echo "error: no .bin file to upload (got: ${1:-nothing})" >&2
@@ -31,7 +33,7 @@ fi
 
 echo "dfu-util: $DFU"
 if ! "$DFU" -l 2>/dev/null | grep -q "2e3c:df11"; then
-  echo "error: no DFU device 2e3c:df11 found. Hold BOOT0, tap NRST, release BOOT0, then upload again." >&2
+  echo "error: no DFU device 2e3c:df11 found. Hold BOOT0 (the KEY button on the AT32F405 board), tap reset, release BOOT0, then upload again." >&2
   exit 1
 fi
 exec "$DFU" -d 2e3c:df11 -a 0 -s 0x08000000:leave -D "$BIN"
