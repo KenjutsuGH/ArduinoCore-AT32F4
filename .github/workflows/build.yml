@@ -22,7 +22,7 @@ jobs:
     env:
       EXAMPLES: libraries/Generic_Examples/examples/01.Basics
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install arduino-cli
         uses: arduino/setup-arduino-cli@v2
