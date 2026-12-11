@@ -26,7 +26,8 @@ compiler.cpp.flags=-mthumb -Wall -MMD -std=gnu++11 -ffunction-sections -g -Os -f
 compiler.elf.flags=-mthumb -g -Wl,--gc-sections -Wall -lstdc++ -lm
 compiler.hex.flags=-Oihex
 compiler.bin.flags=-Obinary
-compiler.combine.flags=-u _sbrk -u link -u _close -u _fstat -u _isatty -u _lseek -u _read -u _write -u _exit -u kill -u _getpid
+## T006: no "-u link"; it forced newlib's link() and the nosys _link stub (always fails) into every build
+compiler.combine.flags=-u _sbrk -u _close -u _fstat -u _isatty -u _lseek -u _read -u _write -u _exit -u kill -u _getpid
 compiler.c.elf.extra_flags=-specs=nosys.specs -specs=nano.specs {compiler.combine.flags}
 build.common_flags=-mthumb
 ## Set by the board's USB menu (boards.txt); empty means no USB
