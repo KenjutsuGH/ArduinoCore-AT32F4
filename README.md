@@ -58,19 +58,7 @@ new releases. To move:
   Apple silicon (`arm64-apple-darwin`) entry for it.
 
 **The pyOCD upload method needs a one-time setup that the Boards Manager install does not do.** The
-other methods work straight after the install. For pyOCD you need both of these:
-
-1. `pyocd` 0.46.1 (`python3 -m venv "$HOME/Library/Application Support/AT32_STM32duino/pyocd-venv"`, then
-   `pip install pyocd==0.46.1` in it), or any `pyocd` on your `PATH`.
-2. Artery's AT32F403A_407 CMSIS pack, version 2.0.9 (`ArteryTek.AT32F403A_407_DFP.2.0.9.pack`, in Artery's
-   Keil add-on), copied with its SRAM size set to 96 KB (its `IRAM1` line says `0x38000`, the chip has
-   `0x18000` out of reset) as
-   `~/Library/Application Support/AT32_STM32duino/packs/ArteryTek.AT32F403A_407_DFP.2.0.9.ram96.pack`.
-   Without that edit the first flash write faults.
-
-`AT32_STM32duino/install.sh` and its `pyocd/make_pack.py` (the author's STM32duino helper repo, not part of
-this package) do both steps. Without them `tools/pyocd_upload.sh` stops with "Run AT32_STM32duino/install.sh
-first." and uploads nothing.
+other methods work straight after the install. See "AT32 pyOCD" below for the steps.
 
 ### Changes for macOS M1
 
@@ -134,14 +122,37 @@ For the purpose of this demonstration, navigate to **Files** -> **Examples** -> 
 
 ### AT32 pyOCD (ST-Link/DAPLink)
 
-`tools/pyocd_upload.sh` flashes `<sketch>.hex` to the AT32F403ACGU7 (pyOCD target `_at32f403acgu7`).
-It uses the pyOCD in `~/Library/Application Support/AT32_STM32duino/pyocd-venv` first, then `pyocd` on
-your `PATH`, and the patched Artery pack in `~/Library/Application Support/AT32_STM32duino/packs`
-(Artery lists 224 KB of SRAM, the chip has 96 KB, so the stock pack faults on the first write).
+`tools/pyocd_upload.sh` flashes `<sketch>.hex` to the AT32F403ACGU7 (pyOCD target `_at32f403acgu7`),
+and `tools/pyocd_upload_f405.sh` does the same for the AT32F405 board. Both need a one-time setup.
 
-One-time setup: run `install.sh` from the [AT32_STM32duino](../AT32_STM32duino) repo. It creates the venv
-and the patched pack. Without them the upload stops with "Run AT32_STM32duino/install.sh first.".
-Set `AT32_PYOCD_HOME` to use another folder than the default.
+**One-time setup** (macOS and Linux; needs Python 3 and an internet connection for pyOCD itself):
+
+1. Download Artery's Keil5 AT32MCU add-on from [www.arterytek.com](https://www.arterytek.com): open the
+   AT32F405 or AT32F403A product page, then **Resource** -> **Pack**, and take **"2_Keil 5"**.
+2. Run `tools/pyocd_setup.sh` with the downloaded zip (the unzipped folder or a single `.pack` work too).
+   For a Boards Manager install on macOS, with `<version>` the installed version of this core:
+
+   ```bash
+   sh ~/Library/Arduino15/packages/KenjutsuGH/hardware/at32/<version>/tools/pyocd_setup.sh <add-on>
+   ```
+
+   For the development install (see "Development install"):
+
+   ```bash
+   sh ~/Documents/Arduino/hardware/KenjutsuGH/at32/tools/pyocd_setup.sh <add-on>
+   ```
+
+`pyocd_setup.sh` is not part of release 0.2.0; it comes with the next release. Until then, run it from
+a clone of this repository (`sh tools/pyocd_setup.sh <add-on>`).
+
+The script installs pyOCD 0.46.1 in its own Python venv and copies the newest F403A and F405 packs
+from the add-on. It can be run again at any time. Older F403A packs (2.0.9) list 224 KB of SRAM
+while the chip has 96 KB, which makes the first flash write fault, so the script makes a corrected
+copy (`*.ram96.pack`); newer packs (2.2.5) are already correct and are copied as they are.
+
+Everything goes into `~/Library/Application Support/AT32_STM32duino` (Linux:
+`~/.local/share/AT32_STM32duino`); the folder keeps this older name so that existing setups keep
+working. Set `AT32_PYOCD_HOME` to use another folder, both for the setup and for the upload.
 
 Wiring (ST-Link or DAPLink to the board's SWD pins): SWDIO, SWCLK and GND. Connect the adapter's 3V3
 **only when the board's USB-C is unplugged**; with USB plugged in, leave 3V3 off so two supplies do not meet.
@@ -280,11 +291,8 @@ half (at most 120 MHz). Flash wait states are one per 32 MHz, and the LDO is rai
 **Upload**: two methods under **Tools** -> **Upload method**.
 
 - **AT32 pyOCD (ST-Link/DAPLink)** (default), through `tools/pyocd_upload_f405.sh`.
-  It needs Artery's AT32F402_405 device pack, which nothing here installs: get the Keil5 AT32MCU
-  add-on that lists the AT32F402/405 from Artery's own site (www.arterytek.com) and copy
-  `ArteryTek.AT32F402_405_DFP.<version>.pack` into
-  `~/Library/Application Support/AT32_STM32duino/packs/`. The script takes the newest such pack and
-  looks up the AT32F405CCT7 target in it.
+  It needs Artery's AT32F402_405 device pack, which `tools/pyocd_setup.sh` installs (see "AT32 pyOCD"
+  above). The upload script takes the newest such pack and looks up the AT32F405CCT7 target in it.
 - **AT32 dfu-util (DFU bootloader)**, over the board's USB-C port with no debug probe. It uses the
   same `tools/dfu_upload.sh` as the F403A (see "AT32 dfu-util" above): the F405's ROM bootloader
   has the same USB ID, `2e3c:df11`, and the flash starts at the same 0x08000000. The USB-C port is
