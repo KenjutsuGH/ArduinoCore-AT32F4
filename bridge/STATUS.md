@@ -16,4 +16,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T010 | RELEASE_020 | REVIEWED | 2026-12-11 | Accepted. v0.2.0 live as KenjutsuGH:at32; pyOCD upload from the package OK; CI green |
 | T011 | DEV_NOTES | REVIEWED | 2026-12-11 | Accepted. Dev-link note; CI on branches/PRs, index from checkout; green |
 | T012 | README_IMAGES | REVIEWED | 2026-12-11 | Accepted. IDE 2 screenshots live; checkout@v7; CI green |
-| T013 | PYOCD_SETUP | IN PROGRESS | 2026-12-12 | Ship pyOCD setup in the core (tools/pyocd_setup.sh); drop AT32_STM32duino repo references |
+| T013 | PYOCD_SETUP | DONE | 2026-12-12 | pyocd_setup.sh shipped; 2.2.5 pack verified on hardware; merged, CI green. Not in a release yet |
