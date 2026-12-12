@@ -77,9 +77,9 @@ recipe.size.regex.data=^(?:\.data|\.bss|\.noinit)\s+([0-9]+).*
 
 #
 # pyOCD over SWD (ST-Link or DAPLink), native on Apple silicon. No serial port needed.
-# tools/pyocd_upload.sh finds pyOCD and the patched Artery pack that AT32_STM32duino/install.sh
-# installs, and says so if either is missing. The "program" recipe is the same command:
-# arduino-cli asks for it when no serial port is selected.
+# tools/pyocd_upload.sh finds pyOCD and the patched Artery pack that tools/pyocd_setup.sh
+# installs (README, "AT32 pyOCD"), and says so if either is missing. The "program" recipe is the
+# same command: arduino-cli asks for it when no serial port is selected.
 #
 tools.AT32PyOCD.path={runtime.platform.path}/tools
 tools.AT32PyOCD.cmd=pyocd_upload.sh
@@ -108,7 +108,7 @@ tools.AT32DFU.program.pattern=sh "{path}/{cmd}" "{build.path}/{build.project_nam
 
 #
 # pyOCD for the AT32F405 board (T007). Same idea as AT32PyOCD; tools/pyocd_upload_f405.sh
-# needs Artery's AT32F402_405 pack (README, "AT32F405 board") and finds the target in it.
+# needs Artery's AT32F402_405 pack (tools/pyocd_setup.sh installs it) and finds the target in it.
 #
 tools.AT32PyOCD405.path={runtime.platform.path}/tools
 tools.AT32PyOCD405.cmd=pyocd_upload_f405.sh
