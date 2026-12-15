@@ -17,4 +17,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T011 | DEV_NOTES | REVIEWED | 2026-12-11 | Accepted. Dev-link note; CI on branches/PRs, index from checkout; green |
 | T012 | README_IMAGES | REVIEWED | 2026-12-11 | Accepted. IDE 2 screenshots live; checkout@v7; CI green |
 | T013 | PYOCD_SETUP | REVIEWED | 2026-12-12 | Accepted. pyocd_setup.sh in core; 2.2.5 pack verified at 240 MHz; ships with next release |
-| T014 | RELEASE_021 | IN PROGRESS | 2026-12-15 | v0.2.1: pyocd_setup.sh for Boards Manager users; F405 pack version sort |
+| T014 | RELEASE_021 | DONE | 2026-12-15 | v0.2.1 live as KenjutsuGH:at32; pyocd_setup.sh in the package; F405 pack by version; upgrade from 0.2.0 OK; images identical; CI green on branch and main |
