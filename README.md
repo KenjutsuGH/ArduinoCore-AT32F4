@@ -27,6 +27,16 @@ new releases. To move:
 3. Reselect your board (**Tools** -> **Board**), and change `-b` in any `arduino-cli` command or
    script, because the board ID has changed. Sketches need no change.
 
+## What's new in 0.2.1
+
+- **pyOCD setup script in the package**: `tools/pyocd_setup.sh` now ships with the Boards Manager
+  install, so the one-time pyOCD setup can be run from the installed core (see "AT32 pyOCD").
+  Before 0.2.1 it was only in the repository.
+- **AT32F405 pack choice**: `tools/pyocd_upload_f405.sh` now takes the Artery pack with the highest
+  version number (so 2.1.10 beats 2.1.7), the same way the F403A script does. The F405 board is still
+  a preview and has not been tested on hardware.
+- Nothing else changed: the F403A images are identical to 0.2.0.
+
 ## What's new in 0.2.0
 
 - **New package**: installs as **KenjutsuGH:at32** ("AT32 Boards (KenjutsuGH community core)"), with
@@ -130,10 +140,10 @@ and `tools/pyocd_upload_f405.sh` does the same for the AT32F405 board. Both need
 1. Download Artery's Keil5 AT32MCU add-on from [www.arterytek.com](https://www.arterytek.com): open the
    AT32F405 or AT32F403A product page, then **Resource** -> **Pack**, and take **"2_Keil 5"**.
 2. Run `tools/pyocd_setup.sh` with the downloaded zip (the unzipped folder or a single `.pack` work too).
-   For a Boards Manager install on macOS, with `<version>` the installed version of this core:
+   For a Boards Manager install on macOS (0.2.1 shown; use the version you have installed):
 
    ```bash
-   sh ~/Library/Arduino15/packages/KenjutsuGH/hardware/at32/<version>/tools/pyocd_setup.sh <add-on>
+   sh ~/Library/Arduino15/packages/KenjutsuGH/hardware/at32/0.2.1/tools/pyocd_setup.sh <add-on>
    ```
 
    For the development install (see "Development install"):
@@ -142,8 +152,8 @@ and `tools/pyocd_upload_f405.sh` does the same for the AT32F405 board. Both need
    sh ~/Documents/Arduino/hardware/KenjutsuGH/at32/tools/pyocd_setup.sh <add-on>
    ```
 
-`pyocd_setup.sh` is not part of release 0.2.0; it comes with the next release. Until then, run it from
-a clone of this repository (`sh tools/pyocd_setup.sh <add-on>`).
+`pyocd_setup.sh` ships with the Boards Manager install from 0.2.1. In 0.2.0 it is not part of the
+package; run it from a clone of this repository there (`sh tools/pyocd_setup.sh <add-on>`).
 
 The script installs pyOCD 0.46.1 in its own Python venv and copies the newest F403A and F405 packs
 from the add-on. It can be run again at any time. Older F403A packs (2.0.9) list 224 KB of SRAM
@@ -258,8 +268,8 @@ starts.
 
 ## AT32F405 board
 
-**Preview in 0.2.0: it compiles, but nothing has been tested on hardware yet** (the board had not
-arrived when 0.2.0 was released). Expect fixes in a later release. The board
+**Preview in 0.2.1: it compiles, but nothing has been tested on hardware yet** (the board had not
+arrived when 0.2.0 and 0.2.1 were released). Expect fixes in a later release. The board
 **AT32F405CCT7 CoreBoard (WeAct)** is the WeAct AT32F405 48-pin core board: AT32F405CCT7, 216 MHz,
 12 MHz crystal, 256 KB flash, 96 KB of its 102 KB RAM used (the 96 KB that stays when SRAM parity
 check is on). In the table, "yes" means it is written and compiles; none of it has run on a board.
