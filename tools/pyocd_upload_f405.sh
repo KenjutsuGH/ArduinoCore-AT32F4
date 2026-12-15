@@ -38,15 +38,16 @@ if [ -z "$PYOCD" ]; then
   exit 1
 fi
 
-PACK=
-for p in "$SUPPORT/packs"/ArteryTek.AT32F402_405_DFP.*.pack; do
-  [ -f "$p" ] && PACK=$p
-done
+# Newest pack by version number (ArteryTek.AT32F402_405_DFP.<a>.<b>.<c>.pack), as pyocd_upload.sh.
+PACK=$(ls "$SUPPORT/packs" 2>/dev/null |
+  grep '^ArteryTek\.AT32F402_405_DFP\..*\.pack$' |
+  sort -t. -k3,3n -k4,4n -k5,5n | tail -n 1)
 if [ -z "$PACK" ]; then
   echo "error: no Artery AT32F402_405 pack in \"$SUPPORT/packs\"." >&2
   echo "Run tools/pyocd_setup.sh <Keil5 add-on> first (see the README, \"AT32 pyOCD\")." >&2
   exit 1
 fi
+PACK="$SUPPORT/packs/$PACK"
 
 TARGET=$("$PYOCD" list --targets --pack "$PACK" 2>/dev/null | awk 'tolower($1) ~ /at32f405cct7/ { print $1; exit }')
 if [ -z "$TARGET" ]; then
