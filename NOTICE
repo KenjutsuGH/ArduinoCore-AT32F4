@@ -29,7 +29,9 @@ Copyright as stated in their headers, among them:
 Some files in cores/arduino carry the MIT licence in their headers:
   - Arduino.h, HardwareSerial, SPI, Tone and most of cores/arduino/libcore:
     Copyright (c) 2017 - 2022 _VIFEXTech
-  - Wire, WireBase and main.cpp: Copyright (c) 2010 LeafLabs LLC.
+  - Wire, Wire2, WireBase, SoftWire and main.cpp: Copyright (c) 2010 LeafLabs LLC
+    (the hardware I2C code in Wire and Wire2 was added by KenjutsuGH in 2026,
+    under the same licence).
   - Udp.h: Copyright (c) 2008 Bjoern Hartmann
 The licence text is in each file's header.
 
