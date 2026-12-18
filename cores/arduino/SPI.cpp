@@ -414,6 +414,25 @@ uint16_t SPIClass::transfer16(uint16_t wr_data) const
     return (uint16_t)SPI_I2S_RXDATA(SPIx);
 }
 
+void SPIClass::transfer(void *buf, size_t count) const
+{
+    uint8_t *data = (uint8_t *)buf;
+
+    /* A write() leaves received data and the overrun flag behind: clear both (DT, then STS) */
+    SPI_I2S_WAIT_BUSY(SPIx);
+    SPI_I2S_RXDATA_VOLATILE(SPIx);
+    (void)SPIx->sts;
+
+    /* One frame in flight at a time, so an interrupt cannot cause an overrun */
+    while (count--)
+    {
+        SPI_I2S_WAIT_TX(SPIx);
+        SPI_I2S_TXDATA(SPIx, *data);
+        SPI_I2S_WAIT_RX(SPIx);
+        *data++ = (uint8_t)SPI_I2S_RXDATA(SPIx);
+    }
+}
+
 uint8_t SPIClass::send(uint8_t data)
 {
     this->write(data);

@@ -29,13 +29,6 @@
 
 #include "Arduino.h"
 
-#ifndef LSBFIRST
-#  define LSBFIRST 0
-#endif
-#ifndef MSBFIRST
-#  define MSBFIRST 1
-#endif
-
 #if SPI_CLASS_PIN_DEFINE_ENABLE
 #  define SS      PA4
 #  define SCK     PA5
@@ -74,6 +67,14 @@ typedef enum
 class SPISettings
 {
 public:
+    SPISettings(uint32_t clock, BitOrder bitOrder, uint8_t dataMode)
+    {
+        init_AlwaysInline(clock, bitOrder, dataMode, DATA_SIZE_8BIT);
+    }
+    SPISettings(uint32_t clock, BitOrder bitOrder, uint8_t dataMode, uint32_t dataSize)
+    {
+        init_AlwaysInline(clock, bitOrder, dataMode, dataSize);
+    }
     SPISettings(uint32_t clock, uint16_t bitOrder, uint8_t dataMode)
     {
         init_AlwaysInline(clock, bitOrder, dataMode, DATA_SIZE_8BIT);
@@ -135,7 +136,11 @@ public:
 
     void setClock(uint32_t clock);
     void setClockDivider(uint32_t Div);
-    void setBitOrder(uint16_t bitOrder);
+    void setBitOrder(BitOrder bitOrder)
+    {
+        setBitOrder((uint16_t)bitOrder);
+    }
+    void setBitOrder(uint16_t bitOrder); /* for code that passes a number */
     void setDataMode(uint8_t dataMode);
     void setDataSize(uint32_t datasize);
 
@@ -147,6 +152,9 @@ public:
     void write(const uint16_t *data, uint32_t length);
     uint8_t transfer(uint8_t data) const;
     uint16_t transfer16(uint16_t data) const;
+    /* Full duplex, in place: sends count bytes of buf and overwrites them with the bytes received.
+       8-bit frames (the default), like the other transfer(). */
+    void transfer(void *buf, size_t count) const;
     uint8_t send(uint8_t data);
     uint8_t send(uint8_t *data, uint32_t length);
     uint8_t recv(void);

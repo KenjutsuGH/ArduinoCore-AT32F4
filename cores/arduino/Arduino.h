@@ -25,6 +25,7 @@
 
 #include <stdlib.h>
 #include <stdbool.h>
+#include <math.h>
 #include "libcore/mcu_core.h"
 #include "binary.h"
 #include "avr/pgmspace.h"
@@ -44,9 +45,6 @@ extern "C" {
 
 #define SERIAL                  0x0
 #define DISPLAY                 0x1
-
-#define LSBFIRST                0x0
-#define MSBFIRST                0x1
 
 #define LOW                     0x0
 #define HIGH                    0x1
@@ -88,6 +86,13 @@ extern "C" {
 
 #define boolean bool
 typedef unsigned char byte;
+
+/* Bit order for shiftOut(), shiftIn() and SPI. An enum, as in ArduinoCore-API, because libraries
+   (Adafruit BusIO) use the type name BitOrder. */
+typedef enum BitOrder {
+    LSBFIRST = 0,
+    MSBFIRST = 1
+} BitOrder;
 
 void     pinMode(uint8_t pin, PinMode_TypeDef mode);
 void     digitalWrite(uint8_t pin, uint8_t value);
