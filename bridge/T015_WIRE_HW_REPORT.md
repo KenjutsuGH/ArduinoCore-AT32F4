@@ -5,7 +5,7 @@
 | Result | DONE |
 | Branch | t015-wire-hw |
 | Commits | see `git log --oneline --grep T015` |
-| Pushed / merged | see "Pushed / merged" below (header said ask for both) |
+| Pushed / merged | pushed and merged to main (header said ask; Pieter said yes to both); Build check green on the branch (run 50261812511) and on main (run 50261999638) |
 | Build | 0 warnings, 0 errors (6 CI sketches + I2CScanner on F403A 240/72 MHz and F405, `--warnings all`; Wire.cpp also clean with `-Wextra -Wshadow`) |
 | Tests | hardware: 26 of 26 checks PASS, 0 FAIL, in each of 3 runs (Wire 240 MHz, Wire 72 MHz, Wire2 72 MHz); I2CScanner OK at 240 and 72 MHz; 3 unplug runs, no hang |
 | Model used | Opus 5.5 (header: opus, high effort) |
