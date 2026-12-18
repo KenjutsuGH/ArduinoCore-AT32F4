@@ -101,13 +101,22 @@
 #endif
 #endif /* AT32F402_405_SERIES */
 
-/* Wire (Software I2C) */
+/* Wire (T015): hardware I2C1 on the AT32F403A, software I2C on the F405 board.
+   WIRE_SDA_PIN / WIRE_SCL_PIN are Wire's pins and SoftWire's default pins;
+   WIRE_DELAY, WIRE_BEGIN_TIMEOUT and WIRE_USE_FULL_SPEED_I2C are for the
+   software master (SoftWire, and Wire on the F405). */
 #define WIRE_USE_FULL_SPEED_I2C             0
 #define WIRE_SDA_PIN                        PB7
 #define WIRE_SCL_PIN                        PB6
 #define WIRE_DELAY                          0
 #define WIRE_BEGIN_TIMEOUT                  100 // ms
 #define WIRE_BUFF_SIZE                      32
+#ifndef AT32F402_405_SERIES
+/* Wire2 (hardware I2C2) and the hardware master's timeout for each wait */
+#define WIRE2_SDA_PIN                       PB11
+#define WIRE2_SCL_PIN                       PB10
+#define WIRE_TIMEOUT_MS                     25
+#endif
 
 /* SPI Class */
 #define SPI_CLASS_AVR_COMPATIBILITY_MODE    1

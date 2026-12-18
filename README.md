@@ -214,8 +214,8 @@ What changed so timing follows the menu:
 - The HICK divider in `at32f403a_407_clock.c` is now set when the PLL source is HICK (it was
   set for HEXT by mistake). The menu always uses HEXT.
 
-`millis()`, the USARTs, `Wire` (I2C), the timers and `tone()` already read the clocks from
-the chip and needed no change.
+`millis()`, the USARTs, the timers and `tone()` already read the clocks from the chip and
+needed no change. The hardware `Wire` (see "Wire (I2C)") reads the APB1 clock the same way.
 
 To check a board, open **File** -> **Examples** -> **01.Basics** -> **ClockCheck**. It prints the
 clocks over `Serial` (see "USB menu"), compares `micros()` with `millis()` over 5 s, times a busy
@@ -266,6 +266,55 @@ Uploading is not affected: the pyOCD method does not use a serial port, and DFU 
 bootloader. The sketch's own USB port goes away while a new sketch is flashed and comes back when it
 starts.
 
+## Wire (I2C)
+
+On the BlackPill, `Wire` uses the chip's hardware I2C with the standard Arduino Wire API, so
+libraries that take a `TwoWire` work unchanged:
+
+| Object | SCL | SDA | Peripheral |
+| --- | --- | --- | --- |
+| `Wire` | PB6 | PB7 | I2C1 |
+| `Wire2` | PB10 | PB11 | I2C2 |
+
+- **Master only**, polled (no slave mode, no DMA). `begin()`, `end()`, `beginTransmission()`,
+  `write()`, `endTransmission()`, `requestFrom()`, `available()`, `read()`, `peek()`, `setClock()`.
+- **Speed**: `setClock(100000)` (the default) or `setClock(400000)`. Any other value goes to the
+  nearer of the two: up to 250000 gives 100 kHz, above that 400 kHz. The I2C clock comes from APB1,
+  so it is the same at every CPU speed. Measured with an SSD1306: about 97 to 99 kHz and 369 to
+  389 kHz effective, gaps between transfers included, at 72 and 240 MHz.
+- **Buffers**: 32 bytes (`BUFFER_LENGTH`) for a write and for a read. Writing more makes
+  `endTransmission()` return 1 and send nothing; `requestFrom()` reads at most 32 bytes.
+- **Results** of `endTransmission()`: 0 sent, 1 too long for the buffer, 2 no answer to the address
+  (NACK), 3 NACK on data, 4 other error (bus error, lost arbitration, `begin()` not called),
+  5 timeout. `requestFrom()` returns the number of bytes read, 0 on any error.
+- **Repeated start**: `endTransmission(false)` keeps the bus, and the next `requestFrom()` (or
+  write) starts with a repeated START, as register reads need. A read always ends with a STOP.
+- **No hang on a stuck or missing bus**: every wait gives up after 25 ms. After a timeout, bus error
+  or lost arbitration the I2C block is reset and the bus is freed (as in `begin()`: if a device holds
+  SDA low, up to 9 SCL pulses and a STOP), so the next call starts clean. With the device unplugged,
+  each call returns 5 after 25 to 35 ms and works again once it is plugged back.
+- The bus needs **pull-up resistors** on SCL and SDA (most breakout boards have them; otherwise
+  4.7 kohm to 3.3 V). Do not call `Wire` from an interrupt: its timeout counts with `millis()`.
+
+**SoftWire**: the software (bit-bang) master that was `Wire` before is still there, on any two pins,
+with the same behaviour and API as before:
+
+```cpp
+#include <SoftWire.h>
+SoftWire myWire(PA1, PA0);   // SCL, SDA
+```
+
+**Example**: **File** -> **Examples** -> **02.Wire** -> **I2CScanner** lists the devices on `Wire`
+at 100 and 400 kHz every 5 s.
+
+**Libraries**: U8g2 drives an SSD1306 through the hardware `Wire`, but its fonts only fit when the
+build drops unused data (`-fdata-sections`, not set in this core yet). Libraries built on Adafruit
+BusIO (Adafruit SSD1306, RTClib, most Adafruit sensor libraries) do not compile yet, because BusIO
+also needs SPI features this core's `SPI` lacks (`BitOrder`, `transfer(buffer, length)`). Neither is
+a `Wire` problem.
+
+On the AT32F405 board `Wire` is still the software master on PB6/PB7 (see "AT32F405 board").
+
 ## AT32F405 board
 
 **Preview in 0.2.1: it compiles, but nothing has been tested on hardware yet** (the board had not
@@ -283,7 +332,7 @@ upload methods. What it can do so far:
 | `pinMode()`, `digitalWrite()`, `digitalRead()`, `shiftOut()`, `shiftIn()`, `pulseIn()` | yes |
 | `Serial` | USART1: TX PA9, RX PA10 |
 | `Serial2` | USART2: TX PA2, RX PA3 |
-| `Wire` | the core's software I2C (PB6 SCL, PB7 SDA) compiles; untested |
+| `Wire` | the core's software I2C (PB6 SCL, PB7 SDA), as before (hardware I2C not yet); compiles, untested. `SoftWire` (any two pins) too |
 | `analogRead()`, `analogWrite()` / PWM, `attachInterrupt()`, `tone()` | not yet: calling one stops the build with "... is not supported on the AT32F405 board yet" |
 | `SPI`, `SoftwareSerial` | not yet: including the header stops the build with the same message |
 | USB (Serial over USB) | not yet. The board's USB-C goes to the F405's high-speed OTG port (OTGHS1), not to PA11/PA12 |
