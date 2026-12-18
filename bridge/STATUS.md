@@ -22,4 +22,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T016 | SPI_COMPAT | REVIEWED | 2026-12-18 | Accepted. Adafruit SSD1306 + U8g2 run; SPI loopback 207/207; CI green; not released |
 | T017 | SPI_END_TXN | REVIEWED | 2026-12-18 | Accepted. No hang after endTransaction; loopback 231/231 at 240 and 72 MHz; CI green |
 | T018 | RELEASE_030 | REVIEWED | 2026-12-18 | Accepted. v0.3.0 live; upgrade from 0.2.1 OK; ClockCheck, I2CScanner, U8g2 on hardware |
-| T019 | EEPROM | IN PROGRESS | 2026-12-18 | Flash-emulated EEPROM for F403A; reserve area; survives reset/power/upload |
+| T019 | EEPROM | DONE | 2026-12-18 | 4 KB in top 24 KB; survives reset, power, pyOCD and DFU upload; 240/72 MHz; CI green; merged |
