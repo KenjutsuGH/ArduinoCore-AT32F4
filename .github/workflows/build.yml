@@ -20,7 +20,7 @@ jobs:
   compile:
     runs-on: ubuntu-latest
     env:
-      EXAMPLES: libraries/Generic_Examples/examples/01.Basics
+      EXAMPLES: libraries/Generic_Examples/examples
     steps:
       - uses: actions/checkout@v7
 
@@ -66,10 +66,12 @@ jobs:
             fi
             echo "::endgroup::"
           }
-          build "F403A Blink 240 MHz"      "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz"  Blink
-          build "F403A ClockCheck 240 MHz" "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz"  ClockCheck
-          build "F403A Blink 72 MHz"       "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=72mhz"   Blink
-          build "F403A ClockCheck 72 MHz"  "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=72mhz"   ClockCheck
-          build "F405 Blink 216 MHz"       "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz"  Blink
-          build "F405 ClockCheck405 216 MHz" "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz" ClockCheck405
+          build "F403A Blink 240 MHz"      "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz" 01.Basics/Blink
+          build "F403A ClockCheck 240 MHz" "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz" 01.Basics/ClockCheck
+          build "F403A Blink 72 MHz"       "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=72mhz"  01.Basics/Blink
+          build "F403A ClockCheck 72 MHz"  "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=72mhz"  01.Basics/ClockCheck
+          build "F405 Blink 216 MHz"       "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz" 01.Basics/Blink
+          build "F405 ClockCheck405 216 MHz" "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz" 01.Basics/ClockCheck405
+          build "F403A I2CScanner 240 MHz" "KenjutsuGH:at32:WeActStudioAT32F4:cpu_speed=240mhz"  02.Wire/I2CScanner
+          build "F405 I2CScanner 216 MHz"  "KenjutsuGH:at32:AT32F405CoreBoard:cpu_speed=216mhz" 02.Wire/I2CScanner
           exit $fail

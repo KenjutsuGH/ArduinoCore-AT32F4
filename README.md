@@ -266,6 +266,40 @@ Uploading is not affected: the pyOCD method does not use a serial port, and DFU 
 bootloader. The sketch's own USB port goes away while a new sketch is flashed and comes back when it
 starts.
 
+## SPI
+
+On the BlackPill (not yet on the AT32F405 board), `#include <SPI.h>` gives a polled SPI master:
+
+| Object | SCK | MISO | MOSI | Peripheral |
+| --- | --- | --- | --- | --- |
+| `SPI` | PA5 | PA6 | PA7 | SPI1 |
+| `SPI_2` | PB13 | PB14 | PB15 | SPI2 |
+| `SPI_3` | PB3 | PB4 | PB5 | SPI3 |
+
+Chip select is the sketch's job. The standard Arduino calls that libraries expect are there:
+
+- `BitOrder` is a type, with the values `MSBFIRST` and `LSBFIRST` (before, they were plain numbers).
+  `setBitOrder()` and `SPISettings` take either the type or a number.
+- `SPI.transfer(buffer, count)` sends `count` bytes and overwrites the buffer with the bytes received
+  (full duplex, in place, 8-bit frames). Tested with MOSI wired to MISO on `SPI`, at requests from
+  1 to 30 MHz, all four modes and both bit orders.
+- Call `transfer()` between `beginTransaction()` and `endTransaction()`, or after `begin()` without
+  transactions. `endTransaction()` switches the SPI block off, so a transfer after it never returns.
+
+## Libraries
+
+Tested on the BlackPill with an SSD1306 128x64 OLED on `Wire` (PB6/PB7):
+
+| Library | Version | Result |
+| --- | --- | --- |
+| Adafruit SSD1306 (with Adafruit GFX and BusIO 1.17.4) | 2.5.18 | `ssd1306_128x64_i2c` (address 0x3C) runs; `ssd1306_128x64_spi` compiles |
+| U8g2 | 2.36.19 | `full_buffer/HelloWorld` runs on hardware I2C; the hardware SPI constructor compiles |
+| RTClib | 2.1.4 | `ds3231` compiles (no clock module to run it) |
+
+The core does three things that libraries like these need: `Arduino.h` includes `<math.h>`, the
+build drops unused data as well as unused code (`-fdata-sections`, without which U8g2's fonts do not
+fit), and `ARDUINO_ARCH_AT32` is defined, so a sketch or library can tell this core apart.
+
 ## Wire (I2C)
 
 On the BlackPill, `Wire` uses the chip's hardware I2C with the standard Arduino Wire API, so
@@ -307,11 +341,7 @@ SoftWire myWire(PA1, PA0);   // SCL, SDA
 **Example**: **File** -> **Examples** -> **02.Wire** -> **I2CScanner** lists the devices on `Wire`
 at 100 and 400 kHz every 5 s.
 
-**Libraries**: U8g2 drives an SSD1306 through the hardware `Wire`, but its fonts only fit when the
-build drops unused data (`-fdata-sections`, not set in this core yet). Libraries built on Adafruit
-BusIO (Adafruit SSD1306, RTClib, most Adafruit sensor libraries) do not compile yet, because BusIO
-also needs SPI features this core's `SPI` lacks (`BitOrder`, `transfer(buffer, length)`). Neither is
-a `Wire` problem.
+**Libraries**: display and sensor libraries that use `Wire` work; see "Libraries" below.
 
 On the AT32F405 board `Wire` is still the software master on PB6/PB7 (see "AT32F405 board").
 
