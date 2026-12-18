@@ -27,6 +27,30 @@ new releases. To move:
 3. Reselect your board (**Tools** -> **Board**), and change `-b` in any `arduino-cli` command or
    script, because the board ID has changed. Sketches need no change.
 
+## What's new in 0.3.0
+
+- **Hardware I2C**: on the BlackPill, `Wire` (PB6 SCL, PB7 SDA) now uses the chip's I2C peripheral, and
+  there is a second bus, `Wire2` (PB10 SCL, PB11 SDA). Every wait has a time limit, so a missing or
+  stuck device does not hang the sketch. The old software master is still there as `SoftWire`. New
+  example **02.Wire** -> **I2CScanner**. See "Wire (I2C)".
+- **Libraries**: `BitOrder` and `SPI.transfer(buffer, count)` are there, unused data is dropped from the
+  build, and `ARDUINO_ARCH_AT32` is defined. Adafruit SSD1306 (with BusIO) and U8g2 now build and run;
+  RTClib compiles. See "SPI" and "Libraries".
+- **SPI transaction fix**: a `transfer()` after `endTransaction()` no longer hangs, because only `end()`
+  switches SPI off now. Transfer, read and write calls on an SPI that is off do nothing. An invalid
+  `setDataMode()` value no longer leaves SPI switched off.
+
+### Changes that can affect sketches
+
+- `Wire` on the BlackPill is now **hardware I2C**. It is master only, on PB6/PB7, and needs pull-up
+  resistors. For the old bit-bang master, or for other pins, use `SoftWire`.
+- `LSBFIRST` and `MSBFIRST` are now values of an enum, not macros, so `#ifdef MSBFIRST` is now false.
+- `Arduino.h` includes `<math.h>`, so global names such as `y0`, `y1`, `j0` or `yn` in a sketch now
+  clash with the maths functions of the same name. Rename them.
+- The build now uses `-fdata-sections`, so every image differs from the 0.2.1 one.
+
+The AT32F405 board is still a preview. On it, `Wire` is still the software master.
+
 ## What's new in 0.2.1
 
 - **pyOCD setup script in the package**: `tools/pyocd_setup.sh` now ships with the Boards Manager
@@ -140,10 +164,10 @@ and `tools/pyocd_upload_f405.sh` does the same for the AT32F405 board. Both need
 1. Download Artery's Keil5 AT32MCU add-on from [www.arterytek.com](https://www.arterytek.com): open the
    AT32F405 or AT32F403A product page, then **Resource** -> **Pack**, and take **"2_Keil 5"**.
 2. Run `tools/pyocd_setup.sh` with the downloaded zip (the unzipped folder or a single `.pack` work too).
-   For a Boards Manager install on macOS (0.2.1 shown; use the version you have installed):
+   For a Boards Manager install on macOS (0.3.0 shown; use the version you have installed):
 
    ```bash
-   sh ~/Library/Arduino15/packages/KenjutsuGH/hardware/at32/0.2.1/tools/pyocd_setup.sh <add-on>
+   sh ~/Library/Arduino15/packages/KenjutsuGH/hardware/at32/0.3.0/tools/pyocd_setup.sh <add-on>
    ```
 
    For the development install (see "Development install"):
@@ -348,8 +372,8 @@ On the AT32F405 board `Wire` is still the software master on PB6/PB7 (see "AT32F
 
 ## AT32F405 board
 
-**Preview in 0.2.1: it compiles, but nothing has been tested on hardware yet** (the board had not
-arrived when 0.2.0 and 0.2.1 were released). Expect fixes in a later release. The board
+**Preview in 0.3.0: it compiles, but nothing has been tested on hardware yet** (the board had not
+arrived when 0.2.0, 0.2.1 and 0.3.0 were released). Expect fixes in a later release. The board
 **AT32F405CCT7 CoreBoard (WeAct)** is the WeAct AT32F405 48-pin core board: AT32F405CCT7, 216 MHz,
 12 MHz crystal, 256 KB flash, 96 KB of its 102 KB RAM used (the 96 KB that stays when SRAM parity
 check is on). In the table, "yes" means it is written and compiles; none of it has run on a board.
