@@ -31,6 +31,13 @@ static uint32_t SPI_GetBusClock(spi_type* spix)
     return (spix == SPI1) ? clocks.apb2_freq : clocks.apb1_freq;
 }
 
+/* A disabled SPI (after end(), or before begin()) never raises its flags, so a wait on them would
+   spin for ever. The data functions check this first and then do nothing. */
+static inline bool SPI_IsEnabled(spi_type* spix)
+{
+    return spix->ctrl1_bit.spien;
+}
+
 #define SPI1_CLOCK                     SPI_GetBusClock(SPI1)
 #define SPI2_CLOCK                     SPI_GetBusClock(SPI2)
 #define SPI3_CLOCK                     SPI_GetBusClock(SPI3)
@@ -277,7 +284,6 @@ void SPIClass::setDataMode(uint8_t dataMode)
      */
     spi_clock_polarity_type clock_polarity;
     spi_clock_phase_type clock_phase;
-    spi_enable(SPIx, FALSE);
 
     switch(dataMode)
     {
@@ -301,6 +307,7 @@ void SPIClass::setDataMode(uint8_t dataMode)
         return;
     }
 
+    spi_enable(SPIx, FALSE); /* polarity and phase change with SPI off */
     spi_init_struct.clock_polarity = clock_polarity;
     spi_init_struct.clock_phase = clock_phase;
     spi_init(SPIx, &spi_init_struct);
@@ -324,20 +331,30 @@ void SPIClass::beginTransactionSlave(void)
     beginSlave();
 }
 
+/* SPI stays enabled, so transfer() still works afterwards, as on AVR. Only end() switches it off. */
 void SPIClass::endTransaction(void)
 {
-    spi_enable(SPIx, FALSE);
+    /* Let the last frame finish. Not in slave mode, where the master decides when that is. */
+    if(SPIx->ctrl1_bit.msten)
+    {
+        SPI_I2S_WAIT_BUSY(SPIx);
+    }
 }
 
 uint16_t SPIClass::read(void)
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return 0;
+    }
+
     SPI_I2S_WAIT_RX(SPIx);
     return (uint16_t)(SPI_I2S_RXDATA(SPIx));
 }
 
 void SPIClass::read(uint8_t *buf, uint32_t len)
 {
-    if (len == 0)
+    if (len == 0 || !SPI_IsEnabled(SPIx))
         return;
 
     SPI_I2S_RXDATA_VOLATILE(SPIx);
@@ -358,6 +375,11 @@ void SPIClass::read(uint8_t *buf, uint32_t len)
 
 void SPIClass::write(uint16_t data)
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return;
+    }
+
     SPI_I2S_TXDATA(SPIx, data);
     SPI_I2S_WAIT_TX(SPIx);
     SPI_I2S_WAIT_BUSY(SPIx);
@@ -365,6 +387,11 @@ void SPIClass::write(uint16_t data)
 
 void SPIClass::write(uint16_t data, uint32_t n)
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return;
+    }
+
     while ((n--) > 0)
     {
         SPI_I2S_TXDATA(SPIx, data); // write the data to be transmitted into the SPI_DR register (this clears the TXE flag)
@@ -376,6 +403,11 @@ void SPIClass::write(uint16_t data, uint32_t n)
 
 void SPIClass::write(const uint8_t *data, uint32_t length)
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return;
+    }
+
     while (length--)
     {
         SPI_I2S_WAIT_TX(SPIx);
@@ -387,6 +419,11 @@ void SPIClass::write(const uint8_t *data, uint32_t length)
 
 void SPIClass::write(const uint16_t *data, uint32_t length)
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return;
+    }
+
     while (length--)
     {
         SPI_I2S_WAIT_TX(SPIx);
@@ -398,6 +435,11 @@ void SPIClass::write(const uint16_t *data, uint32_t length)
 
 uint8_t SPIClass::transfer(uint8_t wr_data) const
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return 0;
+    }
+
     SPI_I2S_RXDATA_VOLATILE(SPIx);
     SPI_I2S_TXDATA(SPIx, wr_data);
     SPI_I2S_WAIT_TX(SPIx);
@@ -407,6 +449,11 @@ uint8_t SPIClass::transfer(uint8_t wr_data) const
 
 uint16_t SPIClass::transfer16(uint16_t wr_data) const
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return 0;
+    }
+
     SPI_I2S_RXDATA_VOLATILE(SPIx);
     SPI_I2S_TXDATA(SPIx, wr_data);
     SPI_I2S_WAIT_TX(SPIx);
@@ -416,6 +463,11 @@ uint16_t SPIClass::transfer16(uint16_t wr_data) const
 
 void SPIClass::transfer(void *buf, size_t count) const
 {
+    if(!SPI_IsEnabled(SPIx))
+    {
+        return;
+    }
+
     uint8_t *data = (uint8_t *)buf;
 
     /* A write() leaves received data and the overrun flag behind: clear both (DT, then STS) */

@@ -283,8 +283,9 @@ Chip select is the sketch's job. The standard Arduino calls that libraries expec
 - `SPI.transfer(buffer, count)` sends `count` bytes and overwrites the buffer with the bytes received
   (full duplex, in place, 8-bit frames). Tested with MOSI wired to MISO on `SPI`, at requests from
   1 to 30 MHz, all four modes and both bit orders.
-- Call `transfer()` between `beginTransaction()` and `endTransaction()`, or after `begin()` without
-  transactions. `endTransaction()` switches the SPI block off, so a transfer after it never returns.
+- `transfer()` works inside a transaction, after `endTransaction()`, and after `begin()` without
+  transactions. Only `end()` switches SPI off. After `end()`, and before `begin()`, the transfer,
+  read and write calls do nothing (those that return data return 0).
 
 ## Libraries
 
