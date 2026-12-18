@@ -20,4 +20,4 @@ States: READY -> IN PROGRESS -> DONE | PARTIAL | BLOCKED -> REVIEWED
 | T014 | RELEASE_021 | REVIEWED | 2026-12-15 | Accepted. v0.2.1 live; pyocd_setup.sh in package; upgrade 0.2.0 to 0.2.1 OK; CI green |
 | T015 | WIRE_HW | REVIEWED | 2026-12-18 | Accepted. HW Wire/Wire2 verified on SSD1306; no hang on unplug; CI green; not released |
 | T016 | SPI_COMPAT | REVIEWED | 2026-12-18 | Accepted. Adafruit SSD1306 + U8g2 run; SPI loopback 207/207; CI green; not released |
-| T017 | SPI_END_TXN | IN PROGRESS | 2026-12-18 | endTransaction leaves SPI enabled; no hang on later transfer |
+| T017 | SPI_END_TXN | DONE | 2026-12-18 | No hang after endTransaction; loopback passes at 240 and 72 MHz; CI green; merged, not released |
