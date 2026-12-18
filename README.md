@@ -370,6 +370,44 @@ at 100 and 400 kHz every 5 s.
 
 On the AT32F405 board `Wire` is still the software master on PB6/PB7 (see "AT32F405 board").
 
+## EEPROM
+
+On the BlackPill, `#include <EEPROM.h>` gives 4 KB of EEPROM (`EEPROM.length()` is 4096), emulated in
+flash. It has the standard Arduino API: `read()`, `write()`, `update()`, `get()`, `put()`, `length()`,
+`EEPROM[i]` and the `begin()`/`end()` iterators. A blank EEPROM reads 255 (0xFF).
+
+- **Where**: the top 24 KB of flash, 0x080FA000 to 0x080FFFFF (twelve 2 KB sectors in bank 2). The
+  linker script ends the sketch area at 1000 KB, and the upload limit (`upload.maximum_size`) is
+  1024000 bytes to match, so a sketch can never overlap it. Sketches that do not use EEPROM are
+  unchanged.
+- **Survives** a reset, a power loss and a new upload. The **AT32 pyOCD** and **AT32 dfu-util** methods
+  erase only the sectors the new sketch occupies (tested: the 24 KB stayed byte-identical). The
+  OpenOCD and Artery ISP methods were not tested.
+- **When writes are stored**: `write()`, `update()`, `put()` and `EEPROM[i] = v` store at once, as on
+  an AVR, and `put()` stores the whole object in one step. After `EEPROM.begin(n)` (ESP style; `n` is
+  accepted but the size stays 4096), changes stay in RAM until `EEPROM.commit()` (or `EEPROM.end()`),
+  which stores them all in one step.
+- **Power loss**: during a write, `put()` or `commit()` the EEPROM keeps either all of the old data
+  of that call or all of the new data, never a mix.
+- **Wear**: writing a byte with the value it already holds does nothing, so `update()` in a loop
+  never wears the flash (10 000 calls: no flash write). Each changed byte adds a 4-byte entry to a
+  log; when the 1022-entry log of an 8 KB page is full, the contents move to the next of the three
+  pages, which erases that page. So each sector is erased once per 3066 changed bytes, and the
+  flash endurance in erase cycles (see the AT32F403A datasheet) times 3066 is the number of byte
+  changes the EEPROM takes in total, wherever they fall.
+- **Timing** (measured): a write that only adds a log entry takes about 30 us at 240 MHz and 90 us at
+  72 MHz; the write that moves to a new page takes up to about 130 ms (about 25 ms per 2 KB sector
+  erased). Interrupts keep running meanwhile: `millis()` keeps counting and USB Serial stays
+  connected (tested with continuous echo traffic through about 20 page moves at each speed). Sketches over 512 KB, whose code then reaches
+  bank 2, pause during an erase. Do not use EEPROM from an interrupt handler.
+- **RAM**: 4.5 KB (a copy of the contents, read from flash at first use, and a change map).
+
+**Examples**: **File** -> **Examples** -> **EEPROM** -> `eeprom_read`, `eeprom_write`, `eeprom_put_get`,
+`eeprom_clear`.
+
+On the AT32F405 board `#include <EEPROM.h>` stops the build with "EEPROM is not supported on the
+AT32F405 board yet".
+
 ## AT32F405 board
 
 **Preview in 0.3.0: it compiles, but nothing has been tested on hardware yet** (the board had not

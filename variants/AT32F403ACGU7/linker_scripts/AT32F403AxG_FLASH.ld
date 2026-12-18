@@ -28,7 +28,10 @@ _estack = 0x20018000;    /* end of RAM */
 _Min_Heap_Size = 0x200;      /* required amount of heap  */
 _Min_Stack_Size = 0x400; /* required amount of stack */
 
-/* Specify the memory areas */
+/* Specify the memory areas.
+   The chip has 1024 KB of flash. The top 24 KB, 0x080FA000 to 0x080FFFFF (bank 2, twelve
+   2 KB sectors), is kept out of FLASH for the EEPROM library (libraries/EEPROM), so a sketch
+   never overlaps it. boards.txt upload.maximum_size matches this length (1024000 bytes). */
 MEMORY
 {
 FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 1000K

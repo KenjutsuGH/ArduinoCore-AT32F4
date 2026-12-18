@@ -59,30 +59,32 @@ WeActStudioAT32F4.menu.usb.none=None (Serial = USART1 PA9/PA10)
 WeActStudioAT32F4.menu.usb.none.build.usb_flags=
 
 # The first entry is the default. No serial port is needed for the pyOCD method.
+# maximum_size is 1000 KB, the linker script's FLASH length: the top 24 KB of the 1 MB flash
+# (0x080FA000 to 0x080FFFFF) is kept for the EEPROM library (T019).
 WeActStudioAT32F4.menu.upload_method.AT32pyOCD=AT32 pyOCD (ST-Link/DAPLink)
 WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.protocol=pyocd
 WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.tool=AT32PyOCD
-WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.maximum_size=1048576
+WeActStudioAT32F4.menu.upload_method.AT32pyOCD.upload.maximum_size=1024000
 
 WeActStudioAT32F4.menu.upload_method.AT32DFU=AT32 dfu-util (DFU bootloader)
 WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.protocol=dfu
 WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.tool=AT32DFU
-WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.maximum_size=1048576
+WeActStudioAT32F4.menu.upload_method.AT32DFU.upload.maximum_size=1024000
 
 WeActStudioAT32F4.menu.upload_method.USBDFUMethod=Artery DFU ISP
 WeActStudioAT32F4.menu.upload_method.USBDFUMethod.upload.protocol=Artery_ISP
 WeActStudioAT32F4.menu.upload_method.USBDFUMethod.upload.tool=Artery_ISP_Console
-WeActStudioAT32F4.menu.upload_method.USBDFUMethod.upload.maximum_size=1048576
+WeActStudioAT32F4.menu.upload_method.USBDFUMethod.upload.maximum_size=1024000
 
 WeActStudioAT32F4.menu.upload_method.OpenOCDDAPLink=Artery OpenOCD DAPLink
 WeActStudioAT32F4.menu.upload_method.OpenOCDDAPLink.upload.protocol=cmsis-dap-v2
 WeActStudioAT32F4.menu.upload_method.OpenOCDDAPLink.upload.tool=ArteryOpenOCD
-WeActStudioAT32F4.menu.upload_method.OpenOCDDAPLink.upload.maximum_size=1048576
+WeActStudioAT32F4.menu.upload_method.OpenOCDDAPLink.upload.maximum_size=1024000
 
 WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink=Artery OpenOCD ST-Link
 WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.protocol=stlink
 WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.tool=ArteryOpenOCD
-WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.maximum_size=1048576
+WeActStudioAT32F4.menu.upload_method.OpenOCDSTLink.upload.maximum_size=1024000
 
 ##############################################################
 # T007: WeAct AT32F405 48-pin core board (AT32F405CCT7: 216 MHz, 12 MHz crystal,
